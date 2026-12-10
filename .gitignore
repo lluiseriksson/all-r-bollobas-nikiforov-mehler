@@ -1,0 +1,16 @@
+.lake/
+.pytest_cache/
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+lean_audit.txt
+review_*.json
+scripts/probe_*.py
+scripts/check_*.py
+scripts/dump_appendix_polys.py

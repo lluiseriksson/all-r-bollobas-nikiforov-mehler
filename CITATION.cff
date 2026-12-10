@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Exact Non-Abelian Gauge Collapse, Sharp Theta(1/r) Half-Power Arc-Cosine and Exponential Motzkin-Straus Bounds for All r, and Cycle-Power r^(-3/2) Asymptotics in Weighted Spectral Turan Theory"
+message: "If you use this software, Lean 4 formalization, exact-Q certificates, or manuscript, please cite it as below."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    email: editor@airr.science
+repository-code: "https://github.com/lluiseriksson/all-r-bollobas-nikiforov-mehler"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-10"

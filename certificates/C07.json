@@ -1,0 +1,10 @@
+{
+  "Phi_inf_r3_upper": "< 7072/10000",
+  "R1_lt_R0": true,
+  "beta": "1/10",
+  "c1_gt_c0": true,
+  "c_inf_exp_bounds": "> 8785/10000 and < 8787/10000",
+  "id": "C07",
+  "title": "Exact-Q Gaussian Exponential Kernel Certification at beta=1/10 (c_inf_exp > 0.8785)",
+  "verified": true
+}

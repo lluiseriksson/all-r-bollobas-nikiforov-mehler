@@ -1,0 +1,25 @@
+{
+  "all_coeffs_positive_at_r_ge_8": true,
+  "id": "C10",
+  "shifted_poly_degree": 10,
+  "title": "All-r >= 8 Strict Dominance of G(2r+3, r) Over C_{2r+1}-bar via Positive Shifted Polynomial",
+  "verified": true,
+  "witnesses": {
+    "r=10": {
+      "margin_gt_zero": true,
+      "strict_beat": true
+    },
+    "r=20": {
+      "margin_gt_zero": true,
+      "strict_beat": true
+    },
+    "r=50": {
+      "margin_gt_zero": true,
+      "strict_beat": true
+    },
+    "r=8": {
+      "margin_gt_zero": true,
+      "strict_beat": true
+    }
+  }
+}

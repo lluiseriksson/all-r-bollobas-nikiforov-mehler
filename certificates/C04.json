@@ -1,0 +1,11 @@
+{
+  "c1_over_c0_at_D2_gt": "1064/1000",
+  "c_2_bracket": "> 91389/100000 and < 91390/100000",
+  "c_inf_bracket": [
+    "529508177996236929129/62500000",
+    "> 84721/100000 and < 84722/100000"
+  ],
+  "id": "C04",
+  "title": "Exact-Q Interval Certification of c_inf = Gamma(3/4)^2/sqrt(pi), c_2 = 4*c_inf^2/pi, and c1(2)/c0(2) = 8/(9*c_2^2) > 1",
+  "verified": true
+}

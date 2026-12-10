@@ -1,0 +1,128 @@
+{
+  "brute_force_cases": [
+    {
+      "n": 4,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 5,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 6,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 7,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 8,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 9,
+      "omega": 2,
+      "r": 2
+    },
+    {
+      "n": 6,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 7,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 8,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 9,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 10,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 11,
+      "omega": 3,
+      "r": 3
+    },
+    {
+      "n": 8,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 9,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 10,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 11,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 12,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 13,
+      "omega": 4,
+      "r": 4
+    },
+    {
+      "n": 10,
+      "omega": 5,
+      "r": 5
+    },
+    {
+      "n": 11,
+      "omega": 5,
+      "r": 5
+    },
+    {
+      "n": 12,
+      "omega": 5,
+      "r": 5
+    },
+    {
+      "n": 13,
+      "omega": 5,
+      "r": 5
+    },
+    {
+      "n": 14,
+      "omega": 5,
+      "r": 5
+    },
+    {
+      "n": 15,
+      "omega": 5,
+      "r": 5
+    }
+  ],
+  "id": "C09",
+  "pairing_cases_verified": 147,
+  "title": "Exact Pairing Proof and Brute-Force Verification of omega(G(n, r)) = r",
+  "verified": true
+}

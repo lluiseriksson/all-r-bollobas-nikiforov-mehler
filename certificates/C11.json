@@ -1,0 +1,9 @@
+{
+  "id": "C11",
+  "ratio_den_digits": 39,
+  "ratio_gt_6773_10000": true,
+  "ratio_num_digits": 39,
+  "title": "Explicit 100%-Rational Pythagorean Bloch-Ball Witness on K_1 v C_5 Exceeding 6773/10000 > 27/40",
+  "verified": true,
+  "x0": "3227/10000"
+}

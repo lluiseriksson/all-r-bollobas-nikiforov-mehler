@@ -1,0 +1,65 @@
+{
+  "all_verified": true,
+  "certificates": [
+    {
+      "id": "C01",
+      "sha256": "c7f1f0164f615c06aa96b3e9a9baf20f2a3ccdd1cf0070be7deb7c6d1ca4a986",
+      "title": "Exact 2x2 Quaternionic/Complex/Real Bloch-Ball Gram Identity and Twin-Splitting"
+    },
+    {
+      "id": "C02",
+      "sha256": "e57bf126c43bd792c48039f8bf1c08d19fea37a7f9f76b78f219d5ed50cadfdb",
+      "title": "Strict Single-Graph Non-Abelian Separation on K_1 v C_5 and Universal Cone Ceiling < 27/40"
+    },
+    {
+      "id": "C03",
+      "sha256": "4307b7a4c04a3e0cb21677ef23ddd0e907f950315a186f5892662f84061560dc",
+      "title": "Exact Rational Odd-Dimension Telescoping Ladder and c1/c0 Monotonicity"
+    },
+    {
+      "id": "C04",
+      "sha256": "dfd9f78878b9abdb245c6213ba40554362a75deebf2f51952353d0ccb3cf20ea",
+      "title": "Exact-Q Interval Certification of c_inf = Gamma(3/4)^2/sqrt(pi), c_2 = 4*c_inf^2/pi, and c1(2)/c0(2) = 8/(9*c_2^2) > 1"
+    },
+    {
+      "id": "C05",
+      "sha256": "014aac444bca910858dac24c66a7d61ff9af11ba628635133ebacfe3e66952d2",
+      "title": "Exact Rational Polynomial Kernel Bounds for D=3 (C/U(d)) and D=5 (H/Sp(d))"
+    },
+    {
+      "id": "C06",
+      "sha256": "70a2e970c91456448144294ad500b83d0fc84514db9ee1826f578146b1048a15",
+      "title": "Exact-Q Polynomial Kernel Certification for D=2 (R/O(d)) at alpha=29/200"
+    },
+    {
+      "id": "C07",
+      "sha256": "ed3f0fc0bb7be6e51f6a06f9e8cd2812b964f8d0fbb3b90ceefcd176f8b430ae",
+      "title": "Exact-Q Gaussian Exponential Kernel Certification at beta=1/10 (c_inf_exp > 0.8785)"
+    },
+    {
+      "id": "C08",
+      "sha256": "69be1bb19e507ec3ab25151d60268b5a3b91e0ccc8d2731c81a67cd7a5495b52",
+      "title": "Exact Rational Dominance Over ARR-2026-5EH1FZPQ0S89GTTT Across r=3,4,5"
+    },
+    {
+      "id": "C09",
+      "sha256": "631b1bead3416745b2dba17007d4f06ca8b13c701ac50e730cad1b39a5371f47",
+      "title": "Exact Pairing Proof and Brute-Force Verification of omega(G(n, r)) = r"
+    },
+    {
+      "id": "C10",
+      "sha256": "2a36a0c4466be600a20ee554994d051445eec871c12faacc82246b9dba12e643",
+      "title": "All-r >= 8 Strict Dominance of G(2r+3, r) Over C_{2r+1}-bar via Positive Shifted Polynomial"
+    },
+    {
+      "id": "C11",
+      "sha256": "eb29fceebd05e36441bb67c7a4363880a1c4ab715e4bfac9ad63f031bd914c5e",
+      "title": "Explicit 100%-Rational Pythagorean Bloch-Ball Witness on K_1 v C_5 Exceeding 6773/10000 > 27/40"
+    },
+    {
+      "id": "C12",
+      "sha256": "3a09204f58d9e3bc3227f845fda9a4d3c6df1c458b17dd545b221c23ef317240",
+      "title": "Self-AST Zero-Float Exact-Q Purity Audit"
+    }
+  ]
+}

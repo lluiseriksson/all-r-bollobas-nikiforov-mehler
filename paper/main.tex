@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,
+  pdftitle={Exact Non-Abelian Gauge Collapse, Sharp Theta(1/r) Half-Power Arc-Cosine and Exponential Motzkin-Straus Bounds for All r, and Cycle-Power r\textasciicircum(-3/2) Asymptotics in Weighted Spectral Turan Theory},
+  pdfauthor={Lluis Eriksson}]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hquat}{\mathbb{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\AGM}{\operatorname{AGM}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\emergencystretch=3em
+
+\title{\textbf{Exact Non-Abelian Gauge Collapse, Sharp $\Theta(1/r)$ Half-Power Arc-Cosine and Exponential Motzkin--Straus Bounds for All $r$, and Cycle-Power $r^{-3/2}$ Asymptotics in Weighted Spectral Tur{\'a}n Theory}}
+\author{Lluis Eriksson\\
+\small\texttt{editor@airr.science}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the asymptotic clique-number scaling, non-abelian gauge-dimension dependence, and convex kernel structure of weighted rank-$2$ spectral Tur{\'a}n theory across all associative real division algebras $\F \in \{\R, \C, \Hquat\}$ and arbitrary block-gauge dimensions $d \ge 1$.
+For a simple graph $G$ with at least one edge and clique number $\omega(G) \le r$, let $\beta_2^{M_d(\F)}(G)$ be the supremum of $(\lambda_1^+(A)^2 + \lambda_2^+(A)^2) / \|A\|_F^2$ over nonzero block-Hermitian matrices $A \in \mathcal{H}_n(M_d(\F))$ supported on $E(G)$ (including all $O(d)$-, $U(d)$-, and $Sp(d)$-gauge adjacency matrices), and let $\Phi_D(G)$ be the $D$-dimensional Bloch-sphere variational functional.
+
+First (\textbf{Theorem~\ref{thm:gauge-collapse}}), via a $2 \times 2$ positive-semidefinite Gram--Bloch-ball factorization $P_i = V_i^* V_i \in \mathcal{H}_2^+(\F)$, we prove that $\beta_2^{M_d(\F)}(G)$ equals the Bloch-ball functional $\Phi_{d_{\F}+1}^{\mathrm{ball}}(G)$ identically for every $d \ge 2$ (independent of $d$), and via non-adjacent twin-splitting blow-ups $G \mapsto G^{(2)}$ (preserving $\omega(G^{(2)}) = \omega(G)$), the non-abelian gauge dimension collapses globally over every $K_{r+1}$-free class: $\beta_2^{M_d(\F)}(r) = \beta_2^{\F}(r) = \Phi_{d_{\F}+1}(r)$ for all $d \ge 1$, $\F \in \{\R, \C, \Hquat\}$, and $r \ge 2$. In contrast, at the single-graph level we prove strict non-abelian separation on the $6$-vertex $K_4$-free wheel $K_1 \vee C_5$: $\Phi_\infty(K_1 \vee H) < \frac{27}{40} = 0.675$ for every triangle-free graph $H$ (via KKT-of-$(K_1 \vee H)$ Lorentz cancellation and an explicit $4$-box exact-$\Q$ bivariate Bernstein certificate printed in Appendix~\ref{app:certs}), whereas $\beta_2^{M_d(\F)}(K_1 \vee C_5) \ge \frac{85+5\sqrt{5}}{142} \approx 0.67733$ for every $d \ge 2$.
+
+Second (\textbf{Theorem~\ref{thm:half-power}}), extending the $D = \infty$ Gaussian half-power elliptic law of \cite{Eriksson2026GaussianElliptic} ($c_\infty \approx 0.847213$) to every finite Bloch dimension $D \in \{2, 3, \dots, \infty\}$, we average the Motzkin--Straus theorem over random half-space vertex weights $w_i(u) = x_i \max(0, \langle z_i, u\rangle)^{1/2}$ on $S^{D-1}$ with spherical-harmonic positivity and an elliptic-integral monotonicity identity to prove the universal $\Theta(1/r)$ ceiling $\Phi_D(G) \le 1 - c_D/r$, where $c_D = \Gamma(\frac{D}{2})\Gamma(\frac{D+1}{2})\Gamma(\frac{3}{4})^2 / (\sqrt{\pi}\,\Gamma(\frac{2D+1}{4})^2)$. The constants obey the exact telescoping ladder $c_{D+2} = (1 - (2D+1)^{-2})c_D$, yielding exact rationals for all odd dimensions—notably $c_3 = \frac{8}{9}$ ($\C, U(d)$) and $c_5 = \frac{128}{147}$ ($\Hquat, Sp(d)$)—while Gauss's lemniscate AGM identity gives $c_\infty = \frac{\Gamma(3/4)^2}{\sqrt{\pi}} = \AGM(\frac{1}{\sqrt{2}}, 1) \approx 0.847213$ and $c_2 = \frac{4}{\pi}\AGM(\frac{1}{\sqrt{2}}, 1)^2 \approx 0.913893$.
+
+Third (\textbf{Theorem~\ref{thm:convex-kernels}}), we establish two unconditional strict-convexity laws in the chord variable $s = \sin\frac{\pi-\theta}{2} \in [0, 1]$: (i) for the polynomial kernel $f_\alpha(t) = \sqrt{t}(1 - \alpha t)$ ($\alpha \in [0, 1]$, $D \ge 2$), exact square-root cancellation gives $T_2(s) \equiv \frac{\pi}{2}s$, forcing $\max_\theta R_{D,\alpha} = \max\{R_{D,\alpha}(0), R_{D,\alpha}(1)\}$ and tightening the certified constants to exact rational $c_3 = \frac{432}{475} \approx 0.90947$ ($\beta_2^{M_d(\C)}(3) \le \frac{331}{475} \approx 0.69684 < 0.70$), $c_5 = \frac{26035328}{29058225} \approx 0.89597$, and $c_2(\frac{29}{200}) > 0.9294$ (with numerical optimum $c_2^* \approx 0.92952$, giving $\lambda_1(G)^2 + \lambda_2^+(G)^2 \le 2(1 - 0.9294/r)m$ unconditionally for the open classical Bollob{\'a}s--Nikiforov conjecture at all $r \ge 3$); (ii) for the exponential kernel $f_\beta(t) = \sqrt{t}\,e^{-\beta t}$ ($\beta \ge 0$, all $D \le \infty$), a three-term positivity identity proves strict convexity for all $D \le \infty$, lifting the dimension-free constant to certified $c_\infty^{\mathrm{exp}}(\frac{1}{10}) > 0.8785$ (numerical optimum $c_\infty^{\mathrm{exp}}(\beta^*) \approx 0.87914$).
+
+Fourth (\textbf{Theorem~\ref{thm:circular}}), evaluating regular $n$-gon Bloch vectors on the classical cycle powers $C_{2r+2s-1}^{r-1}$ ($\omega = r$) yields an exact Dirichlet trigonometric lower bound that strictly exceeds the regular $(2r+1)$-gon lower bound on $\overline{C_{2r+1}}$ for every $r \ge 8$ (verified via the explicit degree-$10$ shifted polynomial in Appendix~\ref{app:certs}), and at $s = \max(1, \lfloor \pi^{-1}\sqrt{2r} \rfloor)$ improves the all-$r$ excess above $1 - 1/r$ by a factor $\Theta(r^{1/2})$ from $\frac{1}{2r^2}$ to $\frac{2\sqrt{2}}{3\pi} r^{-3/2} - O(r^{-2})$. All core algebraic identities, Bernstein certificates, AGM brackets, and polynomial checks are independently verified by $52$ zero-import Lean~4.36.0 theorems, $12$ AST-pure exact-$\Q$ SHA-256 certificates, and adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Bollob{\'a}s and Nikiforov \cite{BollobasNikiforov2007} conjectured that every non-complete simple graph $G = (V, E)$ with $m = |E| \ge 1$ edges and clique number $\omega(G) \le r$ obeys
+\begin{equation}
+\label{eq:bn-classical}
+  \frac{\lambda_1(G)^2 + \lambda_2(G)^2}{2m} \;\le\; 1 - \frac{1}{r}.
+\end{equation}
+For triangle-free graphs ($r = 2$), Lin, Ning, and Wu \cite{LinNingWu2021} proved \eqref{eq:bn-classical} in the sharp form $\lambda_1^2 + \lambda_2^2 \le m$, whereas for all $r \ge 3$ the classical Bollob{\'a}s--Nikiforov conjecture \eqref{eq:bn-classical} remains open (Nikiforov's theorem \cite{BollobasNikiforov2007} bounds only $\lambda_1^2 \le 2(1-1/r)m$, and the recent resolution of the Elphick--Farber--Goldberg--Wocjan square-energy conjecture \cite{ElphickFarberGoldbergWocjan2016} and Tur{\'a}n strengthening by Liu, Tang, and Zhang \cite{LiuTangZhang2026SquareEnergy,LiuTangZhang2026Turan} bounds $s^+(G)$ in terms of $n^2$ rather than $2m$, while the Ando--Lin chromatic ceiling \cite{AndoLin2015} depends on $\chi(G)$, which is unbounded at fixed $\omega(G) \le r$).
+
+When adjacency matrices carry real signs \cite{Zaslavsky1982}, complex phases \cite{GuoMohar2017}, quaternionic weights, or non-abelian $d \times d$ matrix gauge connections, the rank-$2$ spectral Tur{\'a}n behavior changes markedly. In \cite{Eriksson2026SignedBN}, we showed that the weighted rank-$2$ positive square-energy supremum $\beta_2^{\F}(G) := \sup_{A \in \mathcal{H}_{\F}(G)\setminus\{0\}} (\lambda_1^+(A)^2 + \lambda_2^+(A)^2)/\|A\|_F^2$ over $\F \in \{\R, \C, \Hquat\}$ ($d_{\F} = \dim_{\R}\F \in \{1, 2, 4\}$) reduces via the real, complex, and quaternionic Hopf fibrations identically to the $D$-dimensional Bloch-sphere variational functional ($D = d_{\F} + 1 \in \{2, 3, 5\}$):
+\begin{equation}
+\label{eq:phi-def}
+  \Phi_D(G) \;:=\; \sup_{\substack{x \in \Delta_n \\ z_1, \dots, z_n \in S^{D-1}}}
+    \frac{\sum_{(i,j)\in\vec{E}} x_i x_j \bigl(1 + \langle z_i, z_j \rangle\bigr)}{1 + \left\|\sum_{i=1}^n x_i z_i\right\|_2^2},
+  \qquad
+  \Phi_D(r) \;:=\; \sup_{\omega(G) \le r} \Phi_D(G),
+\end{equation}
+with $\Phi_\infty(r) := \sup_{D \ge 1} \Phi_D(r)$. In \cite{Eriksson2026SignedBN}, odd-cycle complements $\overline{C_{2r+1}}$ showed that negative weights break $1 - 1/r$ at every $r \ge 2$ with excess $\frac{1}{2r^2} + O(r^{-3})$ (starting at $C_5^-$ with $\frac{3+\sqrt{5}}{10} \approx 0.52361 > \frac{1}{2}$), while an unconditional Lorentz--KKT proof gave $\Phi_\infty(2) \le \Phi_* < 0.52448$. In the companion paper \cite{Eriksson2026AllRLorentz}, inductive Lorentz--KKT extended this to $\Phi_\infty(r) \le \frac{2}{3 - \Phi_\infty(r-1)} < 1$ (with an exponentially decaying gap $\Theta(2^{-r})$), and in \cite{Eriksson2026GaussianElliptic}, a Gaussian-kernel Motzkin--Straus argument established the dimension-free $D = \infty$ ceiling $\Phi_\infty(r) \le 1 - c_\infty/r$ with $c_\infty = \frac{2\pi^{3/2}}{\Gamma(1/4)^2} \approx 0.847213$ (plus a nonlinear Jensen bound $\Phi_\infty(3) < 0.7015$, $\Phi_\infty(5) < 0.8248$, $\Phi_\infty(10) < 0.9139$).
+
+Three structural questions remained open after \cite{Eriksson2026SignedBN,Eriksson2026AllRLorentz,Eriksson2026GaussianElliptic}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Finite-$D$ spherical ceilings and kernel optimization beyond $c_\infty \approx 0.8472$:} Can the $D = \infty$ Gaussian bound of \cite{Eriksson2026GaussianElliptic} be sharpened to explicit dimension-dependent constants $c_D$ for each division algebra ($D = 2, 3, 5$), and can non-monotone/convex kernels strictly surpass $c_\infty$ for both finite $D$ and $D = \infty$ (and tighten the implied bound toward the classical Bollob{\'a}s--Nikiforov conjecture \eqref{eq:bn-classical})?
+  \item \textbf{Non-abelian gauge dimension $d$:} For block-Hermitian $M_d(\F)$ adjacency matrices (covering $O(d)$-, $U(d)$-, and $Sp(d)$-gauge graphs), does increasing $d$ enlarge $\beta_2^{M_d(\F)}(r)$ beyond $\beta_2^{\F}(r)$, or does it stabilize and collapse?
+  \item \textbf{Second-order lower bounds beyond $\overline{C_{2r+1}}$:} Can $K_{r+1}$-free graphs exceed $1 - 1/r$ by a strictly larger order than the $\frac{1}{2r^2}$ excess of $\overline{C_{2r+1}}$?
+\end{enumerate}
+
+We answer all three questions via four theorems summarized in Table~\ref{tab:master-bounds} and Figure~\ref{fig:all-r}:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Theorem~\ref{thm:gauge-collapse} (Exact Non-Abelian Gauge Collapse \& $K_1 \vee C_5$ Separation).}
+  For every graph $G$ with $m \ge 1$, every $\F \in \{\R, \C, \Hquat\}$, and every $d \ge 2$, $\beta_2^{M_d(\F)}(G) = \Phi_{d_{\F}+1}^{\mathrm{ball}}(G)$ (independent of $d$). By twin-splitting blow-ups $G \mapsto G^{(2)}$, the gauge dimension collapses identically over every $K_{r+1}$-free class: $\beta_2^{M_d(\F)}(r) = \beta_2^{\F}(r) = \Phi_{d_{\F}+1}(r)$ for all $d \ge 1$ and $r \ge 2$. Conversely, at the single-graph level, $\Phi_\infty(K_1 \vee H) < \frac{27}{40} = 0.675$ for every triangle-free graph $H$, whereas $\beta_2^{M_d(\F)}(K_1 \vee C_5) \ge \frac{85+5\sqrt{5}}{142} \approx 0.67733$ for all $d \ge 2$.
+
+  \item \textbf{Theorem~\ref{thm:half-power} (Finite-$D$ Spherical Half-Power Motzkin--Straus Ladder).}
+  Extending the $D = \infty$ Gaussian limit $c_\infty = \frac{2\pi^{3/2}}{\Gamma(1/4)^2} = \AGM(\frac{1}{\sqrt{2}}, 1) \approx 0.847213$ of \cite{Eriksson2026GaussianElliptic} to all finite Bloch spheres $S^{D-1}$ ($D \ge 2$), averaging Motzkin--Straus \cite{MotzkinStraus1965} over $w_i(u) = x_i \max(0, \langle z_i, u \rangle)^{1/2}$ yields $\Phi_D(G) \le 1 - c_D/r$ with telescoping ladder $c_{D+2} = (1 - (2D+1)^{-2})c_D$, exact rationals for all odd $D$ ($c_3 = \frac{8}{9}$, $c_5 = \frac{128}{147}$, $c_7 = \frac{5120}{5929}$), and $c_2 = \frac{4}{\pi}\AGM(\frac{1}{\sqrt{2}}, 1)^2 \approx 0.913893$.
+
+  \item \textbf{Theorem~\ref{thm:convex-kernels} and Corollary~\ref{cor:bn-approx} (Strict-Convexity Kernel Sharpening \& Classical Bollob{\'a}s--Nikiforov Corollary).}
+  Exact linear square-root cancellation $T_2(s) \equiv \frac{\pi}{2}s$ for $f_\alpha(t) = \sqrt{t}(1 - \alpha t)$ and a three-term positivity identity for $f_\beta(t) = \sqrt{t}\,e^{-\beta t}$ prove strict convexity of the kernel ratio $R(s)$ on $s \in [0, 1]$, reducing $\sup_{\theta \in [0,\pi)} R$ to its closed-form endpoints $\max\{R(0), R(1)\}$. This gives exact rational ceilings $c_3 = \frac{432}{475} \approx 0.90947$ ($\beta_2^{M_d(\C)}(3) \le \frac{331}{475} \approx 0.69684 < 0.70$) and $c_5 = \frac{26035328}{29058225} \approx 0.89597$, certified $c_2(\frac{29}{200}) > 0.9294$ (numerical optimum $c_2^* \approx 0.92952$, placing $\beta_2^{M_d(\R)}(3)$ within $0.00417$ of $\overline{C_7}$ and $\beta_2^{M_d(\R)}(4)$ within $0.00325$ of $\overline{C_9}$), and certified $c_\infty^{\mathrm{exp}}(\frac{1}{10}) > 0.8785$ (numerical optimum $c_\infty^{\mathrm{exp}}(\beta^*) \approx 0.87914$, strictly improving the $\Phi_\infty(r)$ ceilings of \cite{Eriksson2026GaussianElliptic} for all $r \ge 5$). Immediately, every unweighted $K_{r+1}$-free simple graph $G$ ($r \ge 3$) satisfies $\lambda_1(G)^2 + \lambda_2^+(G)^2 \le 2(1 - \frac{0.9294}{r}) m$ (Corollary~\ref{cor:bn-approx}), providing an unconditional quantitative approximation to the open Bollob{\'a}s--Nikiforov conjecture \eqref{eq:bn-classical} for every $r \ge 3$.
+
+  \item \textbf{Theorem~\ref{thm:circular} (Cycle-Power $C_{2r+2s-1}^{r-1}$ Lower Bounds and $\Theta(r^{-3/2})$ Excess Law).}
+  Regular $n$-gon Bloch vectors on the classical $(r-1)$-th cycle power $C_{2r+2s-1}^{r-1}$ ($\omega = r$) give an exact Dirichlet trigonometric lower bound that strictly exceeds the regular $(2r+1)$-gon bound on $\overline{C_{2r+1}}$ for all $r \ge 8$, and at $s = \max(1, \lfloor \pi^{-1}\sqrt{2r} \rfloor)$ yields $\beta_2^{\R}(r) \ge 1 - \frac{1}{r} + \frac{2\sqrt{2}}{3\pi} r^{-3/2} - O(r^{-2})$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of rank-$2$ spectral Tur{\'a}n bounds across clique numbers $r = 3, 4, 5, 8, 10, 50, 100$: prior exponential Lorentz--KKT tower \cite{Eriksson2026AllRLorentz}, new universal $\Theta(1/r)$ ceilings (Theorems~\ref{thm:gauge-collapse}--\ref{thm:convex-kernels}, \texttt{C04}--\texttt{C08}; exact rational $c_3 = \frac{432}{475}$ shown in parentheses alongside endpoint-balanced optima $c_D^*$, $c_\infty^{\mathrm{exp}}(\beta^*)$; all upper bounds are rounded upward at the fifth decimal place and best lower bounds are rounded downward), and cycle-power lower bounds (Theorem~\ref{thm:circular}, \texttt{C10}).}
+\label{tab:master-bounds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rcccccccl@{}}
+\toprule
+$r$ & Unsigned & Prior L--KKT & $\Phi_\infty(r)$ & $\Phi_\infty(r)$ & $\Hquat, Sp(d)$ & $\C, U(d)$ & $\R, O(d)$ & Best Lower \\
+ & $1 - 1/r$ & \cite{Eriksson2026AllRLorentz} & ($c_\infty$) & ($c_\infty^{\mathrm{exp}}(\beta^*)$) & ($c_5^*$) & ($c_3^*$, rat.\ $\frac{432}{475}$) & ($c_2^*$) & $C_{2r+2s-1}^{r-1}$ \\
+\midrule
+$3$ & $0.66667$ & $0.72730$ & $0.71760$ & $0.70696$ & $0.70111$ & $0.69662$ ($0.69685$) & $0.69016$ & $0.68599$ ($s=1$) \\
+$4$ & $0.75000$ & $0.83610$ & $0.78820$ & $0.78022$ & $0.77584$ & $0.77246$ ($0.77264$) & $0.76762$ & $0.76437$ ($s=1$) \\
+$5$ & $0.80000$ & $0.91110$ & $0.83056$ & $0.82418$ & $0.82067$ & $0.81797$ ($0.81811$) & $0.81410$ & $0.81081$ ($s=1$) \\
+$8$ & $0.87500$ & $0.98827$ & $0.89410$ & $0.89011$ & $0.88792$ & $0.88623$ ($0.88632$) & $0.88381$ & $0.88061$ ($s=2$) \\
+$10$ & $0.90000$ & $0.99705$ & $0.91528$ & $0.91209$ & $0.91034$ & $0.90899$ ($0.90906$) & $0.90705$ & $0.90503$ ($s=2$) \\
+$50$ & $0.98000$ & $1 - 2.5\times 10^{-15}$ & $0.98306$ & $0.98242$ & $0.98207$ & $0.98180$ ($0.98182$) & $0.98141$ & $0.98065$ ($s=3$) \\
+$100$ & $0.99000$ & $1 - 2.2\times 10^{-30}$ & $0.99153$ & $0.99121$ & $0.99104$ & $0.99090$ ($0.99091$) & $0.99071$ & $0.99025$ ($s=5$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_all_r_corridor.png}
+  \caption{\textbf{Universal all-$r$ spectral Tur{\'a}n corridor versus prior exponential Lorentz--KKT tower.}
+  (a) Upper ceilings $\Phi_D(r) \le 1 - c_D^*/r$ across $\R/O(d)$, $\C/U(d)$, and $D = \infty$ compared against the prior inductive Lorentz--KKT bound \cite{Eriksson2026AllRLorentz}, the cycle-power lower bound $C_{2r+2s-1}^{r-1}$ (Theorem~\ref{thm:circular}), and the unsigned Tur{\'a}n threshold $1 - 1/r$.
+  (b) Rescaled Tur{\'a}n gap $r(1 - \Phi)$ on a logarithmic $r$-axis, contrasting the exponential decay of the prior tower to $0$ with our $\Theta(1/r)$ pinch $[c_D^*, 1 - \frac{2\sqrt{2}}{3\pi}r^{-1/2} + O(r^{-1})]$.}
+  \label{fig:all-r}
+\end{figure}
+
+\section{Preliminaries and Block-Hermitian Variational Setting}
+\label{sec:prelim}
+
+Throughout, $G = (V, E)$ is a finite simple graph on $n = |V| \ge 2$ vertices with $m = |E| \ge 1$ edges, oriented edge set $\vec{E} := \{(i, j) \in V^2 : \{i, j\} \in E\}$, and clique number $\omega(G) \ge 2$. Let $\F \in \{\R, \C, \Hquat\}$ denote one of the three associative real division algebras, with real dimension $d_{\F} \in \{1, 2, 4\}$. For any block dimension $d \ge 1$, let $\mathcal{H}_n(M_d(\F))$ be the real vector space of $nd \times nd$ $\F$-Hermitian matrices $A = A^*$ partitioned into $d \times d$ blocks $A_{ij} \in M_d(\F)$ ($1 \le i, j \le n$), and let $\mathcal{H}_{M_d(\F)}(G) \subset \mathcal{H}_n(M_d(\F))$ be the subspace supported on $E(G)$ ($A_{ij} = 0$ whenever $(i, j) \notin \vec{E}$, in particular $A_{ii} = 0$). Since $m \ge 1$, $\mathcal{H}_{M_d(\F)}(G) \setminus \{0\}$ is nonempty and contains all weighted $O(d)$-gauge ($\F = \R$), $U(d)$-gauge ($\F = \C$), and $Sp(d)$-gauge ($\F = \Hquat$) Hermitian adjacency matrices on $G$.
+
+Every $A \in \mathcal{H}_n(M_d(\F))$ has $nd$ real right eigenvalues $\lambda_1(A) \ge \lambda_2(A) \ge \dots \ge \lambda_{nd}(A)$, defined for $\F = \Hquat$ via the standard $*$-algebra symplectic embedding $\chi : M_{nd}(\Hquat) \hookrightarrow M_{2nd}(\C)$, under which every quaternionic right eigenvalue occurs with doubled multiplicity, $\|\chi(X)\|_F^2 = 2\|X\|_F^2$, and $\Tr(\chi(X)) = 2\operatorname{Re}\Tr_{\Hquat}(X)$. Writing $\lambda_j^+(A) := \max(\lambda_j(A), 0)$ and $\|A\|_F^2 := \sum_{i,j=1}^n \|A_{ij}\|_F^2 = \sum_{j=1}^{nd} \lambda_j(A)^2$, define the rank-$2$ block-Hermitian spectral Tur{\'a}n invariant
+\begin{equation}
+\label{eq:beta2-md}
+  \beta_2^{M_d(\F)}(G) \;:=\; \sup_{A \in \mathcal{H}_{M_d(\F)}(G)\setminus\{0\}} \frac{\lambda_1^+(A)^2 + \lambda_2^+(A)^2}{\|A\|_F^2},
+  \qquad
+  \beta_2^{M_d(\F)}(r) \;:=\; \sup_{\substack{\omega(G) \le r \\ |E(G)| \ge 1}} \beta_2^{M_d(\F)}(G).
+\end{equation}
+At $d = 1$ this reduces to the scalar invariant $\beta_2^{\F}(G)$ of \cite{Eriksson2026SignedBN}, and by block-diagonal padding $A \mapsto A \oplus 0$ we have $\beta_2^{\F}(G) = \beta_2^{M_1(\F)}(G) \le \beta_2^{M_2(\F)}(G) \le \beta_2^{M_3(\F)}(G) \le \dots$.
+
+Let $\Delta_n := \{x \in \R_{\ge 0}^n : \sum_{i=1}^n x_i = 1\}$ be the probability simplex, $S^{D-1} := \{z \in \R^D : \|z\|_2 = 1\}$ the unit sphere, and $B^D := \{r \in \R^D : \|r\|_2 \le 1\}$ the closed unit ball in $\R^D$. Because any $n$ vectors in a Hilbert space span a subspace of dimension at most $n$, $\Phi_\infty(G) = \Phi_n(G)$ is always attained by compactness of $\Delta_n \times (S^{n-1})^n$. Alongside $\Phi_D(G)$ in \eqref{eq:phi-def}, define the \emph{Bloch-ball functional}
+\begin{equation}
+\label{eq:phi-ball-def}
+  \Phi_D^{\mathrm{ball}}(G) \;:=\; \sup_{\substack{x \in \Delta_n \\ r_1, \dots, r_n \in B^D}}
+    \frac{\sum_{(i,j)\in\vec{E}} x_i x_j \bigl(1 + \langle r_i, r_j \rangle\bigr)}{1 + \left\|\sum_{i=1}^n x_i r_i\right\|_2^2}.
+\end{equation}
+Clearly $\Phi_D(G) \le \Phi_D^{\mathrm{ball}}(G)$ since $S^{D-1} \subset B^D$. Let $G^{(2)}$ denote the $2$-blow-up of $G$ obtained by replacing each vertex $i \in V$ with two non-adjacent twins $i^+, i^-$ sharing the neighborhood of $i$ ($\{i^\sigma, j^\tau\} \in E(G^{(2)}) \iff \{i, j\} \in E(G)$); since no clique contains both $i^+$ and $i^-$, $\omega(G^{(2)}) = \omega(G)$.
+
+\section{Exact Non-Abelian Gauge Collapse and Single-Graph Separation}
+\label{sec:gauge-collapse}
+
+We prove that the chain $\beta_2^{M_1(\F)}(G) \le \beta_2^{M_2(\F)}(G) \le \dots$ stabilizes at $d = 2$ on every graph $G$, collapses to $d = 1$ across every $K_{r+1}$-free graph class, yet exhibits strict $d = 1$ versus $d \ge 2$ separation on $K_1 \vee C_5$.
+
+\begin{theorem}[Exact Non-Abelian Gauge Collapse at Rank $2$ and $K_1 \vee C_5$ Separation]
+\label{thm:gauge-collapse}
+Let $\F \in \{\R, \C, \Hquat\}$ with $d_{\F} = \dim_{\R} \F \in \{1, 2, 4\}$, and set $D := d_{\F} + 1 \in \{2, 3, 5\}$.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+  \item \textbf{Exact Bloch-ball identity for all $d \ge 2$.} For every finite simple graph $G$ ($m \ge 1$) and every gauge dimension $d \ge 2$,
+  \begin{equation}
+  \label{eq:ball-identity}
+    \beta_2^{M_d(\F)}(G) \;=\; \Phi_D^{\mathrm{ball}}(G),
+  \end{equation}
+  independent of $d \ge 2$.
+  \item \textbf{Twin-splitting blow-up and global all-$r$ collapse.} For every graph $G$, $\Phi_D(G) \le \Phi_D^{\mathrm{ball}}(G) \le \Phi_D(G^{(2)})$. Consequently, for every clique bound $r \ge 2$ and every $d \ge 1$,
+  \begin{equation}
+  \label{eq:global-collapse}
+    \beta_2^{M_d(\F)}(r) \;=\; \beta_2^{\F}(r) \;=\; \Phi_{d_{\F}+1}(r).
+  \end{equation}
+  \item \textbf{Universal cone ceiling and strict single-graph separation.} For every triangle-free graph $H$,
+  \begin{equation}
+  \label{eq:cone-ceiling}
+    \Phi_\infty(K_1 \vee H) \;<\; \frac{27}{40} \;=\; 0.675.
+  \end{equation}
+  In particular, on the $6$-vertex $K_4$-free wheel $K_1 \vee C_5$, non-abelian gauge freedom strictly exceeds every scalar division algebra (and every Bloch-sphere dimension $D \le \infty$) for all $d \ge 2$:
+  \begin{align}
+  \label{eq:k1c5-sep}
+    \beta_2^{\R}(K_1 \vee C_5) \;\le\; \beta_2^{\C}(K_1 \vee C_5) \;\le\; \beta_2^{\Hquat}(K_1 \vee C_5) &\;\le\; \Phi_\infty(K_1 \vee C_5) \nonumber\\
+    &\;<\; \frac{27}{40} \;<\; \frac{85 + 5\sqrt{5}}{142} \;\le\; \beta_2^{M_d(\F)}(K_1 \vee C_5).
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} We first show $\beta_2^{M_d(\F)}(G) = \sup\{\sum_{(i,j)\in\vec{E}} \|M_{ij}\|_F^2 / \|M\|_F^2 : M \in \mathcal{H}_n(M_d(\F))\setminus\{0\},\, M \succeq 0,\, \rank_{\F}(M) \le 2\}$. Given any nonzero $A \in \mathcal{H}_{M_d(\F)}(G)$, let $M := \lambda_1^+(A) v_1 v_1^* + \lambda_2^+(A) v_2 v_2^* \succeq 0$ be its top-$2$ positive spectral truncation (in $\F^{nd}$). If $M = 0$ the ratio is $0$; otherwise $\|M\|_F^2 = \lambda_1^+(A)^2 + \lambda_2^+(A)^2 = \langle A, M \rangle_F = \sum_{(i,j)\in\vec{E}} \langle A_{ij}, M_{ij} \rangle_F \le \|A\|_F (\sum_{(i,j)\in\vec{E}} \|M_{ij}\|_F^2)^{1/2}$ by Cauchy--Schwarz over $\vec{E}$, giving $(\lambda_1^+(A)^2 + \lambda_2^+(A)^2)/\|A\|_F^2 \le \sum_{\vec{E}} \|M_{ij}\|_F^2 / \|M\|_F^2$. Conversely, given any nonzero PSD $M$ of $\F$-rank $\le 2$, let $A := M|_E \in \mathcal{H}_{M_d(\F)}(G)$; if $A \neq 0$, then by the von Neumann trace inequality (applied via $\chi$ for $\F = \Hquat$, where the factor of $2$ in $\|\chi(\cdot)\|_F^2 = 2\|\cdot\|_F^2$ and $\langle \chi(A), \chi(M)\rangle_F = 2\langle A, M\rangle_F$ cancels identically), $\|A\|_F^2 = \langle A, M\rangle_F \le (\lambda_1^+(A)^2 + \lambda_2^+(A)^2)^{1/2} \|M\|_F$, proving the reverse inequality.
+
+Now factor any nonzero $M \in \mathcal{H}_n(M_d(\F))$ with $M \succeq 0$ and $\rank_{\F}(M) \le 2$ as $M = V V^*$, where $V \in \F^{nd \times 2}$ has $n$ blocks $V_i \in \F^{d \times 2}$ ($i = 1, \dots, n$). Then $M_{ij} = V_i V_j^* \in M_d(\F)$. Setting $P_i := V_i^* V_i \in \mathcal{H}_2^+(\F)$, cyclicity of the real trace (via $\chi$ for $\F = \Hquat$: $2\|V_i V_j^*\|_F^2 = \Tr(\chi(V_i)^*\chi(V_i)\chi(V_j)^*\chi(V_j)) = 2\operatorname{Re}\Tr_{\Hquat}(P_i P_j)$) yields $\|M_{ij}\|_F^2 = \operatorname{Re}\Tr_{\F}(P_i P_j)$. Write each $2 \times 2$ $\F$-Hermitian PSD matrix as $P_i = \begin{psmallmatrix} a_i & q_i \\ \overline{q_i} & b_i \end{psmallmatrix}$ with $a_i, b_i \in \R_{\ge 0}$, $q_i \in \F \cong \R^{d_{\F}}$, and $a_i b_i \ge |q_i|^2$. Set $t_i := a_i + b_i \ge 0$, $S := \sum_{i=1}^n t_i = \Tr_{\F}(M) > 0$, $x_i := t_i / S \in \Delta_n$, and
+\[
+  r_i \;:=\; \frac{1}{t_i}\bigl(2 q_i,\; a_i - b_i\bigr) \;\in\; \F \times \R \cong \R^D
+\]
+whenever $t_i > 0$ (and $r_i := 0$ if $t_i = 0$). Since $(a_i + b_i)^2 - ((a_i - b_i)^2 + 4|q_i|^2) = 4(a_i b_i - |q_i|^2) \ge 0$ (Lean \texttt{bloch\_ball\_norm\_defect}, \texttt{bloch\_ball\_unit\_radius}), we have $\|r_i\|_2 \le 1$, i.e., $r_i \in B^D$. Moreover, directly expanding $\operatorname{Re}\Tr_{\F}(P_i P_j) = a_i a_j + b_i b_j + 2\langle q_i, q_j \rangle_{\R^{d_{\F}}}$ (Lean \texttt{real\_}, \texttt{complex\_}, \texttt{quaternionic\_}\allowbreak\texttt{bloch\_ball\_}\allowbreak\texttt{gram\_identity}; cert.\ \texttt{C01}) gives
+\begin{equation}
+\label{eq:gram-bloch-ball}
+  \|M_{ij}\|_F^2 \;=\; \operatorname{Re}\Tr_{\F}(P_i P_j) \;=\; \frac{1}{2} t_i t_j \bigl(1 + \langle r_i, r_j \rangle\bigr) \;=\; \frac{1}{2} S^2 x_i x_j \bigl(1 + \langle r_i, r_j \rangle\bigr).
+\end{equation}
+Summing \eqref{eq:gram-bloch-ball} over all $(i, j) \in V^2$ gives $\|M\|_F^2 = \frac{1}{2}S^2(1 + \|\sum_i x_i r_i\|_2^2)$, so dividing $\sum_{\vec{E}} \|M_{ij}\|_F^2$ by $\|M\|_F^2$ cancels $\frac{1}{2}S^2$ and proves $\beta_2^{M_d(\F)}(G) \le \Phi_D^{\mathrm{ball}}(G)$.
+
+Conversely, let $d \ge 2$ and let $(x, r) \in \Delta_n \times (B^D)^n$ be arbitrary. For each $i$, write $r_i = (q_i, s_i) \in \F \times \R$ with $|q_i|^2 + s_i^2 \le 1$, and define $P_i := \frac{x_i}{2}\begin{psmallmatrix} 1 + s_i & q_i \\ \overline{q_i} & 1 - s_i \end{psmallmatrix} \in \mathcal{H}_2^+(\F)$. Since $P_i \succeq 0$, it admits a unique PSD square root $P_i^{1/2} \in \mathcal{H}_2^+(\F)$ (for $\F = \Hquat$, via diagonalization by a $2 \times 2$ symplectic unitary $U \in Sp(2)$). Because $d \ge 2$, we pad $P_i^{1/2}$ with $d - 2$ zero rows to form $V_i := \binom{P_i^{1/2}}{0} \in \F^{d \times 2}$, satisfying $V_i^* V_i = P_i$. Then $M := V V^* \in \mathcal{H}_n(M_d(\F))$ is nonzero, PSD, of $\F$-rank $\le 2$, and by \eqref{eq:gram-bloch-ball} achieves the same ratio as $(x, r)$ in \eqref{eq:phi-ball-def}. Hence $\beta_2^{M_d(\F)}(G) = \Phi_D^{\mathrm{ball}}(G)$ for every $d \ge 2$. Note that restricting the exact same factorization to $d = 1$ ($V_i \in \F^{1 \times 2}$) forces $\rank_{\F}(P_i) \le 1$, hence $4(a_i b_i - |q_i|^2) = 0$ and $\|r_i\|_2 = 1$ whenever $t_i > 0$ (and conversely every rank-$1$ $P_i$ factors as $v_i^* v_i$ with $v_i \in \F^{1 \times 2}$), giving a self-contained proof of the scalar identification $\beta_2^{\F}(G) = \Phi_D(G)$ of \cite{Eriksson2026SignedBN} as well.
+
+\textbf{(b)} Given any $(x, r) \in \Delta_n \times (B^D)^n$, choose a unit vector $\hat{r}_i \in S^{D-1}$ with $r_i = \rho_i \hat{r}_i$ ($\rho_i := \|r_i\|_2 \in [0, 1]$). On the $2$-blow-up $G^{(2)}$, assign to the non-adjacent twins $i^+, i^-$ the weights $x_{i^\pm} := x_i \frac{1 \pm \rho_i}{2} \ge 0$ and unit Bloch vectors $z_{i^\pm} := \pm \hat{r}_i \in S^{D-1}$. Then $x_{i^+} + x_{i^-} = x_i$ and $x_{i^+} z_{i^+} + x_{i^-} z_{i^-} = x_i r_i$ (\texttt{twin\_split\_mass\_conservation}, \texttt{twin\_split\_barycenter\_conservation}), so $\mu' = \sum_i (x_{i^+}z_{i^+} + x_{i^-}z_{i^-}) = \sum_i x_i r_i = \mu$ is preserved identically. Moreover, for every edge $(i, j) \in \vec{E}(G)$, the four oriented edges $(i^\sigma, j^\tau)$ in $G^{(2)}$ sum to
+\begin{align*}
+  \sum_{\sigma, \tau \in \{\pm\}} x_{i^\sigma} x_{j^\tau} \bigl(1 + \langle z_{i^\sigma}, z_{j^\tau}\rangle\bigr)
+  &\;=\; (x_{i^+}+x_{i^-})(x_{j^+}+x_{j^-}) + \langle x_{i^+}z_{i^+}+x_{i^-}z_{i^-},\, x_{j^+}z_{j^+}+x_{j^-}z_{j^-}\rangle \\
+  &\;=\; x_i x_j \bigl(1 + \langle r_i, r_j\rangle\bigr)
+\end{align*}
+(\texttt{twin\_split\_edge\_energy\_identity}; cert.\ \texttt{C01}). Thus $\Phi_D^{\mathrm{ball}}(G) \le \Phi_D(G^{(2)})$. Since $\omega(G^{(2)}) = \omega(G)$, taking the supremum over all graphs with $\omega(G) \le r$ gives $\Phi_D(r) \le \beta_2^{M_d(\F)}(r) = \Phi_D^{\mathrm{ball}}(r) \le \Phi_D(r)$, proving \eqref{eq:global-collapse}.
+
+\textbf{(c)} On $K_1 \vee C_5$ (apex $0$, cycle $1, \dots, 5$), choose the Bloch-ball configuration $r_0 = 0 \in B^D$, $x_1 = \dots = x_5 = (1 - x_0)/5$, and $r_k = (\cos\frac{2\pi k}{5}, \sin\frac{2\pi k}{5}, 0, \dots, 0) \in S^{D-1}$ ($k = 1, \dots, 5$). Then $\mu = 0$, the $C_5$ edges contribute $\alpha (1 - x_0)^2$ with $\alpha := \frac{3+\sqrt{5}}{10}$, and the apex edges contribute $2 x_0 (1 - x_0)$. Maximizing $2 x_0(1 - x_0) + \alpha (1 - x_0)^2$ at $x_0^* = \frac{1 - \alpha}{2 - \alpha} = \frac{7-\sqrt{5}}{17-\sqrt{5}}$ yields
+\[
+  \beta_2^{M_d(\F)}(K_1 \vee C_5) \;=\; \Phi_D^{\mathrm{ball}}(K_1 \vee C_5) \;\ge\; \frac{1}{2 - \alpha} \;=\; \frac{10}{17 - \sqrt{5}} \;=\; \frac{85 + 5\sqrt{5}}{142} \;>\; \frac{6773}{10000} \;>\; \frac{27}{40}
+\]
+(\texttt{k1\_c5\_ball\_rationalization}, \texttt{k1\_c5\_ball\_exceeds\_06773}; explicit rational Pythagorean witness in \texttt{C11}, and direct $12 \times 12$ $O(2)$-gauge eigenvalue verification in \texttt{test\_06}).
+
+Now let $H$ be \emph{any} triangle-free graph, and set $D_0 := |H| + 1$. Because $\Phi_\infty(K_1 \vee H) = \Phi_{D_0}(K_1 \vee H)$, it suffices to prove $\Phi_D(K_1 \vee H) < \frac{27}{40}$ for any finite $D \ge 1$ where the supremum is attained. Let $(x, z) \in \Delta_{D_0} \times (S^{D-1})^{D_0}$ maximize $\Phi_D(K_1 \vee H)$ with value $\Phi := \Phi_D(K_1 \vee H)$, and assume for contradiction that $\Phi \ge \frac{27}{40}$. Since the diagonal terms $2\sum_i x_i^2 \ge \frac{2}{D_0} > 0$ are absent from the numerator $N = \sum_{(i,j)\in\vec{E}} x_i x_j(1 + \langle z_i, z_j\rangle) \le (1 + \|\mu\|_2^2) - 2\sum_i x_i^2$, we have $\Phi < 1$ strictly. Furthermore $\Phi_1(K_1 \vee H) \le \frac{2}{3} < \frac{27}{40}$ (by Motzkin--Straus on the $K_4$-free partition $V_\pm = \{i : z_i = \pm 1\}$), so $D \ge 2$ and $S^{D-1}$ is smooth. Moreover $x_0 > 0$, for otherwise $(x, z)$ is supported on the triangle-free graph $H$ where Theorem~\ref{thm:half-power} at $r = 2$ gives $\Phi \le 1 - c_\infty / 2 < 0.58 < \frac{27}{40}$ (independently of \cite{Eriksson2026SignedBN}). Also $x_0 < 1$ since $\Phi > 0$, so $S := 1 - x_0 \in (0, 1)$.
+
+Write $\mu := \sum_{i \in K_1 \vee H} x_i z_i$, $\mu_H := \mu - x_0 z_0$, $f_i^H := \sum_{j \in N_H(i)} x_j$, and $g_i^H := \sum_{j \in N_H(i)} x_j z_j$. As in \cite[Sec.~5]{Eriksson2026SignedBN}, first-order stationarity of $N - \Phi(1 + \|\mu\|_2^2)$ on $\Delta_{D_0} \times (S^{D-1})^{D_0}$ yields the vector KKT identity $g_i^{\mathrm{full}} - \Phi \mu = (\Phi - f_i^{\mathrm{full}}) z_i$ at every vertex $i$ with $x_i > 0$. At the apex $i = 0$, we have $f_0^{\mathrm{full}} = 1 - x_0$ and $g_0^{\mathrm{full}} = \mu - x_0 z_0$, whence
+\[
+  (\mu - x_0 z_0) - \Phi \mu \;=\; (\Phi - 1 + x_0) z_0
+  \;\Longrightarrow\;
+  \mu \;=\; (2u - 1) z_0,
+  \qquad u \;:=\; \frac{x_0}{1 - \Phi} \;>\; 0
+\]
+(well-defined since $\Phi < 1$). Consequently $\mu_H = v_H z_0$ with $v_H := (1 + \Phi) u - 1$ (so $|v_H| \le S$), $1 + \|\mu\|_2^2 = 2 - 4u + 4u^2$, the apex-edge energy is $N_{0, H} = 2 x_0 (S + v_H) = 4\Phi(1 - \Phi) u^2$, and subtracting from $\Phi(1 + \|\mu\|_2^2)$ gives the exact $H$-energy
+\[
+  N_H \;=\; \Phi(1 + \|\mu\|_2^2) - N_{0, H} \;=\; 2\Phi\bigl(1 - 2u + 2\Phi u^2\bigr).
+\]
+By Motzkin--Straus on the triangle-free graph $H$ and $1 + \langle z_i, z_j \rangle \le 2$, we have $N_H \le S^2 = (1 - (1 - \Phi)u)^2$. Setting $P(u) := N_H - S^2 = (3\Phi^2 + 2\Phi - 1) u^2 - (6\Phi - 2) u + (2\Phi - 1) \le 0$, note that its leading coefficient is $3\Phi^2 + 2\Phi - 1 = (3\Phi - 1)(\Phi + 1) > 0$, its vertex lies at
+\[
+  u_{\mathrm{vertex}} \;=\; \frac{6\Phi - 2}{2(3\Phi - 1)(\Phi + 1)} \;=\; \frac{1}{1 + \Phi} \;\in\; \left(\frac{1}{2},\, \frac{3}{5}\right) \;\subset\; (0, 1),
+\]
+and at both endpoints $P(0) = 2\Phi - 1 > 0$ and $P(1) = \Phi(3\Phi - 2) > 0$ (\texttt{cone\_nh\_minus\_s2\_at\_u1}, \texttt{cone\_u1\_infeasible\_above\_two\_thirds}). Because a strictly convex quadratic with vertex in $(0, 1)$ and positive values at $0$ and $1$ can be nonpositive only strictly inside $(0, 1)$, we conclude $u \in (0, 1)$.
+
+Next, at every $i \in \supp(x) \cap H$, $f_i^{\mathrm{full}} = x_0 + f_i^H$ and $g_i^{\mathrm{full}} = x_0 z_0 + g_i^H$, so the KKT equation of $K_1 \vee H$ reads
+\begin{equation}
+\label{eq:cone-kkt-H}
+  g_i^H - B z_0 \;=\; (\tilde{\Phi} - f_i^H) z_i,
+  \qquad \tilde{\Phi} := \Phi - (1 - \Phi) u,
+  \qquad B := (3\Phi - 1) u - \Phi.
+\end{equation}
+Set $w_i := \langle z_i, z_0 \rangle$ (so $\sum_H x_i w_i = v_H$), $E_0 := \sum_{(i,j)\in\vec{E}(H)} x_i x_j = \sum_H x_i f_i^H$, and $S_2 := \sum_H x_i (f_i^H)^2 \ge E_0^2 / S$ by Cauchy--Schwarz. Taking the inner product of \eqref{eq:cone-kkt-H} with $z_0$ and averaging over $x_i$ ($i \in H$) yields $\sum_H x_i f_i^H w_i = \sum_H x_i \langle g_i^H, z_0 \rangle = B S + \tilde{\Phi} v_H - \sum_H x_i f_i^H w_i$, hence the exact moment identity $W_1 := \sum_H x_i f_i^H w_i = \frac{1}{2}(B S + \tilde{\Phi} v_H)$.
+
+Because $H$ is triangle-free, every edge $(i, j) \in \vec{E}(H)$ has disjoint neighborhoods in $H$, so $\|g_i^H + g_j^H - \mu_H\|_2 \le S - f_i^H - f_j^H$. Fix $s_0 := \frac{3}{2}$ and $1 + t_0 := \frac{1}{2}s_0^2 = \frac{9}{8}$. For every edge $(i, j) \in \vec{E}(H)$, Cauchy--Schwarz and the AM--GM inequality $\sqrt{y} \le \frac{s_0^2 + y}{2 s_0}$ applied to $y = \|z_i + z_j\|_2^2 = 2(1 + \langle z_i, z_j\rangle)$ yield
+\begin{align*}
+  s_0 \langle g_i^H + g_j^H - \mu_H,\, z_i + z_j\rangle
+  &\;\le\; s_0(S - f_i^H - f_j^H)\sqrt{2(1 + \langle z_i, z_j\rangle)} \\
+  &\;\le\; (S - f_i^H - f_j^H)\bigl((1 + t_0) + (1 + \langle z_i, z_j\rangle)\bigr).
+\end{align*}
+Multiplying by $x_i x_j$ and summing over $(i, j) \in \vec{E}(H)$ gives $s_0 L \le R$, where
+\begin{align*}
+  L &:= \sum_{(i,j)\in\vec{E}(H)} x_i x_j \langle g_i^H + g_j^H - \mu_H, z_i + z_j\rangle
+     = 2\sum_{i\in H} x_i\bigl(f_i^H\langle z_i, g_i^H\rangle + \|g_i^H\|_2^2 - f_i^H v_H w_i\bigr), \\
+  R &:= \sum_{(i,j)\in\vec{E}(H)} x_i x_j (S - f_i^H - f_j^H)\bigl((1 + t_0) + (1 + \langle z_i, z_j\rangle)\bigr).
+\end{align*}
+From \eqref{eq:cone-kkt-H}, expanding $\|g_i^H\|_2^2 = \|B z_0 + (\tilde{\Phi} - f_i^H) z_i\|_2^2 = B^2 + 2B(\tilde{\Phi} - f_i^H)w_i + \tilde{\Phi}^2 - 2\tilde{\Phi}f_i^H + (f_i^H)^2$ and $f_i^H \langle z_i, g_i^H\rangle = f_i^H(B w_i + \tilde{\Phi} - f_i^H) = B f_i^H w_i + \tilde{\Phi} f_i^H - (f_i^H)^2$ cancels every $(f_i^H)^2$ term identically (\texttt{cone\_kkt\_fi\_sq\_cancellation}):
+\[
+  f_i^H \langle z_i, g_i^H\rangle + \|g_i^H\|_2^2 - f_i^H v_H w_i
+  \;=\; B^2 + \tilde{\Phi}^2 + 2B\tilde{\Phi}w_i - \tilde{\Phi}f_i^H - (B + v_H)f_i^H w_i,
+\]
+yielding $L = 2((B^2 + \tilde{\Phi}^2)S + 2B\tilde{\Phi}v_H - \tilde{\Phi}E_0 - (B + v_H)W_1)$. Similarly, writing $f_i^H + \langle z_i, g_i^H\rangle = B w_i + \tilde{\Phi}$ cancels $f_i^H$ identically in the $(f_i^H + f_j^H)(1 + \langle z_i, z_j\rangle)$ sum of $R$ (\texttt{cone\_kkt\_fi\_linear\_cancellation}):
+\[
+  \sum_{(i,j)\in\vec{E}(H)} x_i x_j (f_i^H + f_j^H)(1 + \langle z_i, z_j\rangle)
+  \;=\; 2\sum_{i\in H} x_i f_i^H\bigl(f_i^H + \langle z_i, g_i^H\rangle\bigr)
+  \;=\; 2B W_1 + 2\tilde{\Phi} E_0,
+\]
+giving $R = (1+t_0)(S E_0 - 2 S_2) + S N_H - 2B W_1 - 2\tilde{\Phi} E_0$. Replacing $S_2 \ge E_0^2/S$ and multiplying $s_0 L - R \le 0$ by $S > 0$ yields the quadratic obstruction
+\[
+  A_e E_0^2 + B_e E_0 + C_e \;\le\; 0,
+  \qquad A_e = s_0^2 = \frac{9}{4} > 0,
+\]
+with explicit polynomials $B_e = S(-2 s_0 \tilde{\Phi} - (1+t_0) S + 2\tilde{\Phi})$ and $C_e = S(s_0 L_0 - S N_H + 2 B W_1)$ (where $L_0 := 2((B^2 + \tilde{\Phi}^2)S + 2B\tilde{\Phi}v_H - (B+v_H)W_1)$). Hence the discriminant quantity $M(\Phi, u) := 4 A_e C_e - B_e^2$ must satisfy $M(\Phi, u) \le 0$. Exact polynomial factorization over $\Q[\Phi, u]$ (explicitly displayed in Appendix~\ref{app:certs} and certified in \texttt{C02}) yields $M(\Phi, u) = S \cdot Q(\Phi, u)$, where $64\,Q(\Phi, u)$ is the explicit degree-$(3, 3)$ integer polynomial \eqref{eq:Q64-explicit}. Expanding $Q(\Phi, u)$ in the bivariate Bernstein basis across a $4$-box dyadic partition of $[\frac{27}{40}, 1] \times [0, 1]$ (Table~\ref{tab:bernstein-boxes}; all $64$ Bernstein coefficients strictly positive, minimum $\frac{3680101}{65536000} > 0$, exact monomial reconstruction verified in \texttt{C02}) proves $Q(\Phi, u) > 0$ on all of $[\frac{27}{40}, 1] \times [0, 1]$, contradicting $M(\Phi, u) \le 0$. Thus $\Phi_\infty(K_1 \vee H) < \frac{27}{40}$.
+\end{proof}
+
+\section{Half-Power Arc-Cosine Motzkin--Straus Law for All \texorpdfstring{$r$}{r}}
+\label{sec:half-power}
+
+We now extend the $D = \infty$ Gaussian half-power law of \cite{Eriksson2026GaussianElliptic} ($c_\infty = \frac{2\pi^{3/2}}{\Gamma(1/4)^2} \approx 0.847213$) to a unified finite-$D$ spherical telescoping ladder valid simultaneously for every clique number $r \ge 2$ and every Bloch dimension $D \in \{2, 3, \dots, \infty\}$.
+
+\begin{lemma}[Elliptic-Integral Monotonicity of the Half-Power Arc-Cosine Kernel]
+\label{lem:half-power-mono}
+For every $\phi \in (0, \pi]$, define $I_{1/2}(\phi) := \int_0^\phi \sqrt{\sin a \sin(\phi - a)}\,da$ and $s := \sin(\phi/2) \in (0, 1]$. Then
+\begin{equation}
+\label{eq:T1-rep}
+  T_1(s) \;:=\; \frac{I_{1/2}(\phi)}{1 - \cos\phi} \;=\; \frac{I_{1/2}(\phi)}{2s^2} \;=\; \frac{1}{2}\int_{-\pi/2}^{\pi/2} \frac{\cos^2\psi}{\sqrt{1 - s^2\sin^2\psi}}\,d\psi.
+\end{equation}
+In particular, $T_1(s)$ is strictly increasing and strictly convex on $s \in (0, 1]$, with $\lim_{s\to 0^+} T_1(s) = \frac{\pi}{4}$ and $T_1(1) = 1$. Hence for all $\theta \in [0, \pi]$,
+\begin{equation}
+\label{eq:I-half-bounds}
+  \frac{\pi}{4}(1 + \cos\theta) \;\le\; I_{1/2}(\pi - \theta) \;\le\; 1 + \cos\theta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitute $a = \frac{\phi}{2} + t$ ($t \in [-\frac{\phi}{2}, \frac{\phi}{2}]$). Using $\sin(\frac{\phi}{2} + t)\sin(\frac{\phi}{2} - t) = \sin^2\frac{\phi}{2} - \sin^2 t = s^2 - \sin^2 t$, change variable to $\sin t = s\sin\psi$ ($\psi \in [-\frac{\pi}{2}, \frac{\pi}{2}]$, so $\cos t\,dt = s\cos\psi\,d\psi$ and $\cos t = \sqrt{1 - s^2\sin^2\psi}$):
+\begin{align*}
+  I_{1/2}(\phi) &\;=\; \int_{-\phi/2}^{\phi/2} \sqrt{s^2 - \sin^2 t}\,dt
+  \;=\; \int_{-\pi/2}^{\pi/2} (s\cos\psi)\,\frac{s\cos\psi}{\sqrt{1 - s^2\sin^2\psi}}\,d\psi \\
+  &\;=\; s^2 \int_{-\pi/2}^{\pi/2} \frac{\cos^2\psi}{\sqrt{1 - s^2\sin^2\psi}}\,d\psi.
+\end{align*}
+Dividing by $1 - \cos\phi = 2s^2$ gives \eqref{eq:T1-rep}. Expanding $(1 - s^2\sin^2\psi)^{-1/2} = \sum_{m=0}^\infty \binom{2m}{m} 4^{-m} s^{2m} \sin^{2m}\psi$ (which converges absolutely on $[0, 1)$ and monotonically up to $s = 1$ by monotone convergence) shows every Taylor coefficient of $T_1(s)$ in $s^2$ is strictly positive, so $T_1$ is strictly increasing and strictly convex on $[0, 1]$, ranging from $T_1(0) = \frac{1}{2}\int_{-\pi/2}^{\pi/2}\cos^2\psi\,d\psi = \frac{\pi}{4}$ to $T_1(1) = \frac{1}{2}\int_{-\pi/2}^{\pi/2}\cos\psi\,d\psi = 1$. Setting $\phi = \pi - \theta$ ($1 - \cos\phi = 1 + \cos\theta$) gives \eqref{eq:I-half-bounds} (trivial at $\theta = \pi$ where both sides vanish).
+\end{proof}
+
+\begin{theorem}[Universal $\Theta(1/r)$ Half-Power Arc-Cosine / Mehler Motzkin--Straus Law]
+\label{thm:half-power}
+For every integer $r \ge 2$, every finite simple $K_{r+1}$-free graph $G$, and every Bloch dimension $D \in \{2, 3, \dots, \infty\}$,
+\begin{align}
+\label{eq:half-power-main}
+  \Phi_D(G) &\;\le\; 1 - \frac{c_D}{r},
+  \qquad
+  c_D \;:=\; \frac{\Gamma\!\left(\frac{D}{2}\right)\Gamma\!\left(\frac{D+1}{2}\right)\Gamma\!\left(\frac{3}{4}\right)^2}{\sqrt{\pi}\,\Gamma\!\left(\frac{2D+1}{4}\right)^2}, \\
+  c_\infty &\;:=\; \frac{\Gamma\!\left(\frac{3}{4}\right)^2}{\sqrt{\pi}} \;=\; \AGM\!\left(\frac{1}{\sqrt{2}},\, 1\right) \;\approx\; 0.84721308. \nonumber
+\end{align}
+Moreover:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+  \item \textbf{Exact telescoping ladder and rational odd-$D$ ceilings.} Setting $c_1 := 1$ (matching the $D = 1$ Motzkin--Straus ceiling $\Phi_1(G) \le 1 - 1/r$), the constants obey $c_{D+2} = \bigl(1 - \frac{1}{(2D+1)^2}\bigr) c_D$ for all $D \ge 1$. Every odd dimension $D = 2m + 1$ yields an exact rational constant $c_{2m+1} = \prod_{j=1}^m \bigl(1 - \frac{1}{(4j-1)^2}\bigr)$:
+  \begin{align*}
+    c_3 &= \frac{8}{9} \approx 0.888889 \;\;(\C,\, U(d)),
+    \qquad
+    c_5 = \frac{128}{147} \approx 0.870748 \;\;(\Hquat,\, Sp(d)), \\
+    c_7 &= \frac{5120}{5929} \approx 0.863552,
+  \end{align*}
+  while at $D = 2$ ($\R, O(d)$), Euler's reflection formula and Gauss's lemniscate identity yield
+  \[
+    c_2 \;=\; \frac{4\,\Gamma(3/4)^4}{\pi^2} \;=\; \frac{4}{\pi}\,c_\infty^2 \;=\; \frac{4}{\pi}\,\AGM\!\left(\frac{1}{\sqrt{2}},\, 1\right)^2 \;\approx\; 0.91389316.
+  \]
+  \item \textbf{Unconditional non-abelian gauge corollary.} By Theorem~\ref{thm:gauge-collapse}, for every $d \ge 1$, every $r \ge 2$, and every $K_{r+1}$-free graph $G$ ($m \ge 1$),
+  \[
+    \beta_2^{M_d(\R)}(G) \le 1 - \frac{c_2}{r},
+    \qquad
+    \beta_2^{M_d(\C)}(G) \le 1 - \frac{8}{9r},
+    \qquad
+    \beta_2^{M_d(\Hquat)}(G) \le 1 - \frac{128}{147 r}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $(x, z) \in \Delta_n \times (S^{D-1})^n$ be any configuration on a $K_{r+1}$-free graph $G$, with barycenter $\mu := \sum_{i=1}^n x_i z_i$ and $M := \|\mu\|_2^2$. Observe that $\sum_{(i,j)\notin\vec{E}} x_i x_j(1 + \langle z_i, z_j\rangle) = (1 + M)(1 - \Phi(x, z))$, where $\notin\vec{E}$ includes the diagonal $i = j$.
+
+\emph{Case 1: Finite $D \ge 2$.} Let $u \sim \mathrm{Unif}(S^{D-1})$ and define nonnegative random vertex weights $w_i(u) := x_i f_0(\langle z_i, u \rangle) \ge 0$, where $f_0(t) := \max(0, t)^{1/2}$, with total weight $Y(u) := \sum_{i=1}^n w_i(u)$. Since $G$ is $K_{r+1}$-free and $w_i(u) \ge 0$, the Motzkin--Straus theorem \cite{MotzkinStraus1965} yields $\sum_{(i,j)\in\vec{E}} w_i(u) w_j(u) \le (1 - \frac{1}{r}) Y(u)^2$, equivalently
+\begin{equation}
+\label{eq:ms-complement}
+  \sum_{(i,j)\notin\vec{E}} x_i x_j \, f_0(\langle z_i, u \rangle) f_0(\langle z_j, u \rangle) \;\ge\; \frac{1}{r}\,Y(u)^2.
+\end{equation}
+Take expectations over $u \sim \mathrm{Unif}(S^{D-1})$. On the right-hand side, by Schoenberg's spherical-harmonic expansion \cite{Schoenberg1942} of the rotation-invariant positive-definite kernel $K_D(\theta) := \E_u[f_0(\langle z_i, u\rangle) f_0(\langle z_j, u\rangle)] = \sum_{m=0}^\infty c_m(D) P_m^{(D)}(\cos\theta)$ (with $c_m(D) \ge 0$ by Parseval orthogonality on $L^2(S^{D-1})$),
+\begin{equation}
+\label{eq:harmonic-pos}
+  \E_u[Y(u)^2] \;=\; c_0(D) + c_1(D) M + \sum_{m=2}^\infty \|\Pi_m Y\|_{L^2(S^{D-1})}^2 \;\ge\; c_0(D) + c_1(D) M,
+\end{equation}
+where $\Pi_m$ denotes orthogonal projection onto the degree-$m$ spherical harmonics on $S^{D-1}$.
+Here $c_0(D) = \mu_{1/2}(D)^2$ and $c_1(D) = D\,\mu_{3/2}(D)^2$, where for $q > -2$, using the marginal density $\frac{\Gamma(D/2)}{\sqrt{\pi}\Gamma((D-1)/2)}(1 - t^2)^{(D-3)/2}$ of $u_1$ on $[-1, 1]$,
+\begin{equation}
+\label{eq:mu-q}
+  \mu_{q/2}(D) \;:=\; \E_u\bigl[\max(0, u_1)^{q/2}\bigr] \;=\; \frac{\Gamma(D/2)\,\Gamma\!\left(\frac{q+2}{4}\right)}{2\sqrt{\pi}\,\Gamma\!\left(\frac{2D+q}{4}\right)}.
+\end{equation}
+We verify $c_1(D) > c_0(D)$ for every $D \ge 2$: using $\Gamma(z + 1) = z\Gamma(z)$ gives the exact $2$-step recurrence
+\[
+  \frac{c_1(D+2)/c_0(D+2)}{c_1(D)/c_0(D)} \;=\; \frac{D+2}{D}\left(\frac{2D+1}{2D+3}\right)^2 \;=\; 1 + \frac{2}{D(2D+3)^2} \;>\; 1
+\]
+(\texttt{c1\_over\_c0\_step\_increase}, \texttt{c1\_over\_c0\_strictly\_increasing}; cert.\ \texttt{C03}). At $D = 3$, $\mu_{1/2}(3) = \frac{1}{3}$ and $\mu_{3/2}(3) = \frac{1}{5}$ give $c_1(3)/c_0(3) = \frac{3/25}{1/9} = \frac{27}{25} > 1$ (\texttt{c1\_gt\_c0\_D3}). At $D = 2$, Euler's reflection identity $\Gamma(\frac{5}{4})\Gamma(\frac{3}{4}) = \frac{\pi\sqrt{2}}{4}$ yields $\frac{\mu_{3/2}(2)}{\mu_{1/2}(2)} = \frac{4}{3}\bigl(\frac{\Gamma(5/4)}{\Gamma(3/4)}\bigr)^2 = \frac{2}{3 c_2}$, hence $c_1(2)/c_0(2) = \frac{8}{9 c_2^2} > 1.064 > 1$ (cert.\ \texttt{C04}). By $2$-step induction, $c_1(D) > c_0(D)$ for all $D \ge 2$, and therefore $\E_u[Y(u)^2] \ge c_0(D)(1 + M)$ (\texttt{spherical\_harmonic\_barycenter\_floor}).
+
+On the left-hand side of \eqref{eq:ms-complement}, write $\theta = \arccos\langle z_i, z_j \rangle \in [0, \pi]$ and $\phi := \pi - \theta$. Projecting $u \in S^{D-1}$ onto the $2$-plane $\mathrm{span}(z_i, z_j)$ in polar coordinates $(\rho, a)$ (with $\rho = \sqrt{u_1^2 + u_2^2} \in [0, 1]$ independent of the uniform planar angle $a \in [0, 2\pi)$), the support $\{u : \langle z_i, u\rangle > 0 \text{ and } \langle z_j, u\rangle > 0\}$ corresponds to $a \in (0, \phi)$ with $\langle z_i, u\rangle = \rho\sin a$ and $\langle z_j, u\rangle = \rho\sin(\phi - a)$. Thus the radial factor $\E[\rho]$ separates completely:
+\begin{equation}
+\label{eq:KD-factor}
+  K_D(\theta) \;=\; \frac{\E[\rho]}{2\pi}\,I_{1/2}(\pi - \theta),
+  \qquad
+  \E[\rho^p] \;=\; \frac{\Gamma(D/2)\,\Gamma\!\left(\frac{p+2}{2}\right)}{\Gamma\!\left(\frac{D+p}{2}\right)} \quad (\forall\, D \ge 2,\, p > 0).
+\end{equation}
+In particular $\E[\rho] = \frac{\sqrt{\pi}\,\Gamma(D/2)}{2\Gamma((D+1)/2)}$. Applying Lemma~\ref{lem:half-power-mono} gives $K_D(\theta) \le \frac{\E[\rho]}{2\pi}(1 + \cos\theta)$ for all $\theta \in [0, \pi]$. Combining this with \eqref{eq:ms-complement} and $\E_u[Y^2] \ge c_0(D)(1 + M)$ yields
+\[
+  \frac{\E[\rho]}{2\pi} \sum_{(i,j)\notin\vec{E}} x_i x_j(1 + \langle z_i, z_j\rangle) \;\ge\; \frac{c_0(D)}{r}(1 + M)
+  \;\Longrightarrow\;
+  1 - \Phi(x, z) \;\ge\; \frac{2\pi\,c_0(D)}{\E[\rho]\,r} \;=\; \frac{c_D}{r}.
+\]
+Simplifying $\frac{2\pi\,\mu_{1/2}(D)^2}{\E[\rho]}$ via \eqref{eq:mu-q} and \eqref{eq:KD-factor} produces \eqref{eq:half-power-main}.
+
+\emph{Case 2: $D = \infty$ (Gaussian Mehler limit, recovering \cite{Eriksson2026GaussianElliptic}).} Any $n$ unit vectors $z_1, \dots, z_n \in S^{D-1}$ embed isometrically into $\R^k$ with $k := \max(2, n)$. Sampling $g \sim \mathcal{N}(0, I_k)$ and setting $w_i(g) := x_i \max(0, \langle z_i, g\rangle)^{1/2}$, the Hermite expansion of $f_0$ yields $\E[Y(g)^2] \ge c_0(\infty) + c_1(\infty)M$, where $c_0(\infty) = \E[Z_+^{1/2}]^2 = c_\infty/(2\sqrt{2\pi})$ and $c_1(\infty) = \E[Z_+^{3/2}]^2 = (\pi/(4 c_\infty^2))\,c_0(\infty) > c_0(\infty)$ (since $\pi/(4 c_\infty^2) \approx 1.0942 > 1$; cert.\ \texttt{C07}). In polar coordinates for $(g_1, g_2) \sim \mathcal{N}(0, I_2)$, $\rho$ is Rayleigh with $\E[\rho] = \sqrt{\pi/2}$, giving $K_\infty(\theta) = \frac{1}{2\sqrt{2\pi}} I_{1/2}(\pi-\theta) \le \frac{1}{2\sqrt{2\pi}}(1+\cos\theta)$ by Lemma~\ref{lem:half-power-mono} and hence $\Phi_D(G) \le 1 - \frac{2\sqrt{2\pi}\,c_0(\infty)}{r} = 1 - \frac{c_\infty}{r}$ uniformly in $D$, proving $\Phi_\infty(G) \le 1 - c_\infty/r$.
+
+\textbf{(a)} By $\Gamma(z+1) = z\Gamma(z)$, $\frac{c_{D+2}}{c_D} = \frac{(D/2)((D+1)/2)}{((2D+1)/4)^2} = \frac{4D(D+1)}{(2D+1)^2} = 1 - \frac{1}{(2D+1)^2}$ (\texttt{telescoping\_}\allowbreak\texttt{step\_}\allowbreak\texttt{identity}). Starting from $c_1 = 1$ gives $c_3 = \frac{8}{9}$, $c_5 = \frac{128}{147}$, $c_7 = \frac{5120}{5929}$ (\texttt{odd\_}\allowbreak\texttt{ladder\_c3}--\texttt{c7}; \texttt{C03}). For $c_\infty$, combining Euler's reflection formula $\Gamma(\frac{1}{4})\Gamma(\frac{3}{4}) = \pi\sqrt{2}$ with Gauss's lemniscate identity $\AGM(1, \sqrt{2}) = \frac{(2\pi)^{3/2}}{\Gamma(1/4)^2}$ yields $c_\infty = \frac{\Gamma(3/4)^2}{\sqrt{\pi}} = \frac{2\pi^{3/2}}{\Gamma(1/4)^2} = \frac{\AGM(1, \sqrt{2})}{\sqrt{2}} = \AGM(\frac{1}{\sqrt{2}}, 1)$, and at $D = 2$, $c_2 = \frac{1}{2}\frac{\Gamma(3/4)^2}{\Gamma(5/4)^2} = \frac{4\Gamma(3/4)^4}{\pi^2} = \frac{4}{\pi}c_\infty^2$ (certified via $5$-step exact-$\Q$ AGM in \texttt{C04}). Part \textbf{(b)} follows directly from Theorem~\ref{thm:gauge-collapse}(b).
+\end{proof}
+
+\section{Unconditional Strict-Convexity Kernel Sharpening}
+\label{sec:convex-kernels}
+
+In Lemma~\ref{lem:half-power-mono}, the pure half-power ratio $T_1(s)$ rises from $\frac{\pi}{4} \approx 0.7854$ at $s = 0$ ($\theta = \pi$) to $1$ at $s = 1$ ($\theta = 0$). Down-weighting large $t = \langle z_i, u \rangle$ lowers $R(1)$ faster than $c_0$ until $R(1)$ balances $R(0)$. Both the polynomial kernel $f_\alpha(t) = \sqrt{t}(1 - \alpha t)$ and the exponential kernel $f_\beta(t) = \sqrt{t}\,e^{-\beta t}$ preserve unconditional strict convexity of $R(s)$ on $s \in [0, 1]$, reducing $\sup_{\theta \in [0,\pi)} R$ to closed-form endpoints.
+
+\begin{theorem}[Polynomial Linear-Cancellation Convexity and Universal Exponential Convexity]
+\label{thm:convex-kernels}
+Let $r \ge 2$ and let $G$ be any $K_{r+1}$-free graph ($m \ge 1$).
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+  \item \textbf{Polynomial kernel $f_\alpha(t) = \max(0, t)^{1/2}(1 - \alpha \max(0, t))$ ($\alpha \in [0, 1]$, $D \ge 2$).}
+  For every $D \ge 2$ and $\alpha \in [0, 1]$, the kernel ratio $R_{D,\alpha}(s) := K_{D,\alpha}(\pi - 2\arcsin s)/(2s^2)$ is strictly convex on $s \in [0, 1]$ with closed-form endpoints
+  \begin{equation}
+  \label{eq:poly-endpoints}
+    R_{D,\alpha}(0) \;=\; \frac{\E[\rho]}{8},
+    \qquad
+    R_{D,\alpha}(1) \;=\; \frac{1}{2\pi}\left(\E[\rho] - \frac{\pi}{2}\alpha\,\E[\rho^2] + \frac{2}{3}\alpha^2\,\E[\rho^3]\right).
+  \end{equation}
+  Hence, defining $c_0(D, \alpha) := (\mu_{1/2}(D) - \alpha\mu_{3/2}(D))^2$ and $c_1(D, \alpha) := D(\mu_{3/2}(D) - \alpha\mu_{5/2}(D))^2$, whenever $c_1(D, \alpha) \ge c_0(D, \alpha)$ we have $\Phi_D(G) \le 1 - \frac{c_0(D, \alpha)}{r \max\{R_{D,\alpha}(0), R_{D,\alpha}(1)\}}$. In particular:
+  \begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Complex Hermitian and $U(d)$-gauge ($D = 3$):} At $\alpha = \frac{1}{6}$, exact rational arithmetic certifies
+    \[
+      \beta_2^{M_d(\C)}(G) \;\le\; 1 - \frac{432}{475\,r}
+      \qquad\Longrightarrow\qquad
+      \beta_2^{M_d(\C)}(3) \;\le\; \frac{331}{475} \;\approx\; 0.696842 \;<\; 0.70,
+    \]
+    and at the exact endpoint balance $\alpha^*(3) = \frac{4 - \sqrt{16 - \frac{9}{2}(4 - \pi)}}{3} = \frac{8 - \sqrt{18\pi - 8}}{6} \approx 0.172052$, numerical evaluation gives $c_3^* \approx 0.910162$ ($\beta_2^{M_d(\C)}(3) \le 0.696613$).
+    \item \textbf{Quaternionic and $Sp(d)$-gauge ($D = 5$):} At $\alpha = \frac{1}{5}$ and $\alpha = \frac{21}{100}$, exact rationals certify $c_5(\frac{1}{5}) = \frac{147968}{165375} \approx 0.894742$ and $c_5(\frac{21}{100}) = \frac{26035328}{29058225} \approx 0.895971$; at the endpoint balance $\alpha^*(5) \approx 0.215733$, numerical evaluation gives $c_5^* \approx 0.896676$ ($\beta_2^{M_d(\Hquat)}(3) \le 0.701108$).
+    \item \textbf{Real symmetric and $O(d)$-gauge ($D = 2$):} At $\alpha = \frac{29}{200}$, exact-$\Q$ interval arithmetic (\texttt{C06}) certifies $c_2(\frac{29}{200}) > 0.9294$, and at the exact endpoint balance $\alpha^*(2) = \frac{3\pi - \sqrt{9\pi^2 - 24(4-\pi)}}{8} \approx 0.145619$, numerical evaluation gives $c_2^* \approx 0.929524$, yielding
+    \begin{align*}
+      \beta_2^{M_d(\R)}(3) &\;\le\; 0.690159 \quad (\text{within } 0.00417 \text{ of } \overline{C_7}), \\
+      \beta_2^{M_d(\R)}(4) &\;\le\; 0.767620 \quad (\text{within } 0.00325 \text{ of } \overline{C_9}).
+    \end{align*}
+  \end{itemize}
+
+  \item \textbf{Exponential kernel $f_\beta(t) = \max(0, t)^{1/2} e^{-\beta \max(0, t)}$ ($\beta \ge 0$, all $D \in \{2, \dots, \infty\}$).}
+  For every $D \in \{2, 3, \dots, \infty\}$ and every $\beta \ge 0$, the normalized ratio $R_{D,\beta}^{\mathrm{exp}}(s) := K_{D,\beta}^{\mathrm{exp}}(\pi - 2\arcsin s)/(2s^2)$ is strictly convex on $s \in [0, 1]$, hence attains its supremum over $\theta \in [0, \pi)$ at $\max\{R_{D,\beta}^{\mathrm{exp}}(0), R_{D,\beta}^{\mathrm{exp}}(1)\}$. At $D = \infty$ (Gaussian),
+  \begin{equation}
+  \label{eq:gauss-exp-endpoints}
+    R_\infty^{\mathrm{exp}}(0) \;=\; \frac{1}{8}\sqrt{\frac{\pi}{2}},
+    \qquad
+    R_\infty^{\mathrm{exp}}(1) \;=\; \frac{1}{2\sqrt{2\pi}}\Bigl(1 - \beta\sqrt{2\pi}\,e^{2\beta^2}\erfc(\sqrt{2}\beta)\Bigr).
+  \end{equation}
+  At $\beta = \frac{1}{10}$, exact-$\Q$ alternating-series certification (\texttt{C07}) proves $c_1(\infty, \frac{1}{10}) > c_0(\infty, \frac{1}{10})$, $R_\infty^{\mathrm{exp}}(1) < R_\infty^{\mathrm{exp}}(0)$, and $c_\infty^{\mathrm{exp}}(\frac{1}{10}) > \frac{8785}{10000}$ ($\Phi_\infty(3) < 0.7072$). At the endpoint balance $\beta^* \approx 0.099681$, $60$-digit evaluation gives
+  \begin{equation}
+  \label{eq:c-inf-exp}
+    \Phi_\infty(G) \;\le\; 1 - \frac{c_\infty^{\mathrm{exp}}(\beta^*)}{r},
+    \qquad
+    c_\infty^{\mathrm{exp}}(\beta^*) \;\approx\; 0.87913825,
+  \end{equation}
+  yielding $\Phi_\infty(3) \le 0.706954$, $\Phi_\infty(4) \le 0.780216$, and $\Phi_\infty(5) \le 0.824173$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unconditional Approximation to the Classical Bollob{\'a}s--Nikiforov Conjecture]
+\label{cor:bn-approx}
+For every integer $r \ge 3$ and every unweighted simple $K_{r+1}$-free graph $G$ with $m \ge 1$ edges,
+\[
+  \lambda_1(G)^2 + \lambda_2^+(G)^2 \;\le\; 2\left(1 - \frac{c_2(\frac{29}{200})}{r}\right) m \;<\; 2\left(1 - \frac{0.9294}{r}\right) m
+\]
+(and with $c_2^* \approx 0.929524$, $\lambda_1(G)^2 + \lambda_2^+(G)^2 \le 1.38032\,m$ for all $K_4$-free graphs, compared to the conjectured $\frac{4}{3}m \approx 1.33333\,m$ in \eqref{eq:bn-classical}). In particular, for every non-complete $K_{r+1}$-free graph $G$, Cauchy interlacing on any non-edge $2K_1$ gives $\lambda_2(G) \ge 0$ (so $\lambda_2^+(G) = \lambda_2(G)$), yielding $\lambda_1(G)^2 + \lambda_2(G)^2 < 2(1 - \frac{0.9294}{r}) m$ directly toward \eqref{eq:bn-classical}.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:convex-kernels}(a) ($D = 2$, $d = 1$) to the unsigned adjacency matrix $A(G) \in \mathcal{H}_{\R}(G)$, which satisfies $\|A(G)\|_F^2 = 2m$; for any non-complete $G$, the $2 \times 2$ zero principal submatrix of a non-edge has eigenvalues $0, 0$, so interlacing forces $\lambda_2(G) \ge 0$.
+\end{proof}
+
+\begin{remark}[Context relative to prior Bollob{\'a}s--Nikiforov partial bounds]
+For $r \ge 3$, previously available unconditional bounds on $\lambda_1(G)^2 + \lambda_2(G)^2$ in terms of $m$ and $\omega(G) \le r$ alone either control only $\lambda_1(G)^2 \le 2(1 - \frac{1}{r})m$ \cite{BollobasNikiforov2007} or depend on $n^2$ \cite{ElphickFarberGoldbergWocjan2016,LiuTangZhang2026Turan} or on the chromatic number $\chi(G)$ \cite{AndoLin2015} (unbounded at fixed $r$). Corollary~\ref{cor:bn-approx} captures $92.94\%$ of the conjectured $1/r$ spectral gap unconditionally for every $r \ge 3$ and every $K_{r+1}$-free graph, even though it holds simultaneously for all signed and $O(d)$-gauge weightings.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:convex-kernels}]
+\textbf{(a)} Because $t = \langle z_i, u\rangle \le 1$ on $S^{D-1}$ and $\alpha \in [0, 1]$, $f_\alpha(t) \ge 0$ everywhere, so Motzkin--Straus applies to $w_i(u) = x_i f_\alpha(\langle z_i, u\rangle)$. Writing $t_1 = \rho\sin a$ and $t_2 = \rho\sin(\phi - a)$ on $a \in (0, \phi)$ ($\phi = \pi - \theta$, $s = \sin(\phi/2)$), we expand
+\begin{align*}
+  f_\alpha(t_1) f_\alpha(t_2)
+  &\;=\; \rho\sqrt{\sin a\sin(\phi-a)}
+    \;-\; \alpha \rho^2 \sqrt{\sin a\sin(\phi-a)}\bigl(\sin a + \sin(\phi-a)\bigr) \\
+  &\qquad +\; \alpha^2 \rho^3 \bigl(\sin a\sin(\phi-a)\bigr)^{3/2},
+\end{align*}
+giving $R_{D,\alpha}(s) = \frac{1}{2\pi}\bigl(\E[\rho]\,T_1(s) - \alpha\,\E[\rho^2]\,T_2(s) + \alpha^2\,\E[\rho^3]\,T_3(s)\bigr)$, where $T_1(s)$ is given by \eqref{eq:T1-rep}. Under the substitution $a = \frac{\phi}{2} + t$, $\sin t = s\sin\psi$ from Lemma~\ref{lem:half-power-mono}, we have $\sin a + \sin(\phi - a) = 2\sin\frac{\phi}{2}\cos t = 2s\sqrt{1 - s^2\sin^2\psi}$ and $\sin a\sin(\phi - a) = s^2\cos^2\psi$. The square root $\sqrt{1 - s^2\sin^2\psi}$ cancels identically in $T_2(s)$:
+\begin{equation}
+\label{eq:T2-linear}
+  T_2(s) \;=\; \frac{1}{2}\int_{-\pi/2}^{\pi/2} \frac{\cos^2\psi}{\sqrt{1 - s^2\sin^2\psi}} \cdot 2s\sqrt{1 - s^2\sin^2\psi}\,d\psi \;=\; s\int_{-\pi/2}^{\pi/2} \cos^2\psi\,d\psi \;=\; \frac{\pi}{2}\,s,
+\end{equation}
+while
+\[
+  T_3(s) \;=\; \frac{1}{2}\int_{-\pi/2}^{\pi/2} \frac{s^2 \cos^4\psi}{\sqrt{1 - s^2\sin^2\psi}}\,d\psi.
+\]
+Since $T_1$ and $T_3$ have strictly positive Taylor coefficients in $s^2$ (hence $T_1''(s) > 0$ and $T_3''(s) > 0$ on $(0, 1)$) while $T_2''(s) \equiv 0$, we obtain $R_{D,\alpha}''(s) = \frac{1}{2\pi}(\E[\rho] T_1''(s) + \alpha^2 \E[\rho^3] T_3''(s)) > 0$ on $(0, 1)$. Thus $R_{D,\alpha}$ is strictly convex on $[0, 1]$ and attains its maximum at $s \in \{0, 1\}$; evaluating $T_1(0) = \frac{\pi}{4}, T_2(0) = T_3(0) = 0$ and $T_1(1) = 1, T_2(1) = \frac{\pi}{2}, T_3(1) = \frac{2}{3}$ yields \eqref{eq:poly-endpoints}.
+
+We now verify $c_1(D, \alpha) > c_0(D, \alpha)$ and the endpoint ratios for all stated parameters:
+\begin{itemize}[leftmargin=1.4em]
+  \item \emph{$D = 3$:} Here $\mu_{1/2} = \frac{1}{3}$, $\mu_{3/2} = \frac{1}{5}$, $\mu_{5/2} = \frac{1}{7}$, and $R_{3,\alpha}(1) = \frac{1}{8} - \frac{\alpha}{6} + \frac{\alpha^2}{16}$, $R_{3,\alpha}(0) = \frac{\pi}{32}$. At $\alpha = \frac{1}{6}$, $c_0 = (\frac{1}{3} - \frac{1}{30})^2 = \frac{9}{100}$, $c_1 = 3(\frac{1}{5} - \frac{1}{42})^2 = \frac{1369}{14700} > c_0$, and $R_{3,1/6}(1) = \frac{19}{192} > \frac{\pi}{32}$ (since $\pi < \frac{22}{7} < \frac{19}{6}$), yielding $c_3(\frac{1}{6}) = \frac{9/100}{19/192} = \frac{432}{475}$ (\texttt{poly\_D3\_alpha\_1\_6\_c3}, \texttt{poly\_D3\_r3\_breaks\_070}; cert.\ \texttt{C05}). Solving $R_{3,\alpha}(1) = \frac{\pi}{32}$ ($6\alpha^2 - 16\alpha + 12 - 3\pi = 0$) gives $\alpha^*(3) = \frac{4 - \sqrt{16 - \frac{9}{2}(4-\pi)}}{3} \approx 0.172052$, where $c_1/c_0 \approx 0.092318 / 0.089355 \approx 1.0332 > 1$.
+  \item \emph{$D = 5$:} From \eqref{eq:mu-q}, $\mu_{q/2}(5) = \frac{6}{(q+2)(q+6)}$, so $\mu_{1/2} = \frac{2}{7}, \mu_{3/2} = \frac{2}{15}, \mu_{5/2} = \frac{6}{77}$, and $R_{5,\alpha}(1) = \frac{3}{32} - \frac{\alpha}{10} + \frac{\alpha^2}{32}$, $R_{5,\alpha}(0) = \frac{3\pi}{128}$. At $\alpha = \frac{1}{5}$, $c_0 = (\frac{272}{1050})^2 \approx 0.067106 < c_1 = 5(\frac{136}{1155})^2 = 5(\frac{680}{5775})^2 \approx 0.069324$ and $R_{5,1/5}(1) = \frac{3}{40} > \frac{3\pi}{128}$, giving $c_5(\frac{1}{5}) = \frac{147968}{165375}$; at $\alpha = \frac{21}{100}$, $c_0 \approx 0.066417 < c_1 \approx 0.068410$ and $R_{5,21/100}(1) = \frac{23721}{320000} > \frac{3\pi}{128}$, giving $c_5(\frac{21}{100}) = \frac{26035328}{29058225}$ (exact fractions certified in \texttt{C05}). At $\alpha^*(5) \approx 0.215733$, $c_1/c_0 \approx 0.067888 / 0.066023 \approx 1.0282 > 1$.
+  \item \emph{$D = 2$:} Here $\mu_{3/2}(2)/\mu_{1/2}(2) = \frac{2}{3 c_2}$, $\mu_{5/2}(2)/\mu_{1/2}(2) = \frac{3}{5}$, $R_{2,\alpha}(1) = \frac{1}{2\pi}(1 - \frac{\pi}{2}\alpha + \frac{2}{3}\alpha^2)$, and $R_{2,\alpha}(0) = \frac{1}{8}$. At $\alpha = \frac{29}{200}$, exact-$\Q$ interval arithmetic (\texttt{C06}) verifies $c_1 > c_0$, $R_{2,29/200}(1) > \frac{1}{8}$, and $c_2(\frac{29}{200}) > 0.9294$. Solving $R_{2,\alpha}(1) = \frac{1}{8}$ ($8\alpha^2 - 6\pi\alpha + 3(4-\pi) = 0$) gives $\alpha^*(2) = \frac{3\pi - \sqrt{9\pi^2 - 24(4-\pi)}}{8} \approx 0.145619$, where $c_1/c_0 \approx 0.119939 / 0.116190 \approx 1.0323 > 1$.
+\end{itemize}
+
+\textbf{(b)} For $f_\beta(t) = \max(0, t)^{1/2} e^{-\beta \max(0, t)} \ge 0$ (nonnegative on all of $[0, \infty)$, hence valid on both $S^{D-1}$ and Gaussian $\mathcal{N}(0, I_k)$), the substitution $a = \frac{\phi}{2} + t$, $\sin t = s\sin\psi$ yields $t_1 + t_2 = \rho(\sin a + \sin(\phi - a)) = 2\rho s\sqrt{1 - s^2\sin^2\psi}$, so
+\[
+  R_{D,\beta}^{\mathrm{exp}}(s) \;=\; \frac{1}{2\pi}\,\E_\rho\!\left[\rho \cdot \frac{1}{2}\int_{-\pi/2}^{\pi/2} \cos^2\psi \cdot g(s)\,e^{-A q(s)}\,d\psi\right],
+\]
+where for fixed $\rho > 0$ and $u := \sin^2\psi \in [0, 1]$, we set $A := 2\beta\rho \ge 0$, $g(s) := (1 - u s^2)^{-1/2} > 0$, and $q(s) := s\sqrt{1 - u s^2}$. Differentiating $F(s) := g(s) e^{-A q(s)}$ twice with respect to $s \in (0, 1)$ gives the exact three-term algebraic identity (\texttt{exponential\_kernel\_three\_term\_identity}, \texttt{exponential\_kernel\_convexity\_nonneg}):
+\begin{equation}
+\label{eq:three-term-identity}
+  e^{A q(s)} F''(s) \;=\; g'' - 2A g' q' - A g q'' + A^2 g (q')^2
+  \;=\; \underbrace{g\,(\log g)''}_{\ge\, 0} \;+\; \underbrace{g\Bigl(A q' - \frac{g'}{g}\Bigr)^2}_{\ge\, 0} \;+\; \underbrace{\bigl(-A g q''\bigr)}_{\ge\, 0}.
+\end{equation}
+Here $(\log g)''(s) = \frac{u(1 + u s^2)}{(1 - u s^2)^2} \ge 0$ (strictly positive for $u > 0$) and $q''(s) = -\frac{u s (3 - 2 u s^2)}{(1 - u s^2)^{3/2}} \le 0$ since $3 - 2 u s^2 \ge 1 > 0$ (\texttt{exponential\_q\_concavity\_numerator}). Integrating over $\psi \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ and $\rho > 0$ proves $(R_{D,\beta}^{\mathrm{exp}})''(s) > 0$ on $(0, 1)$ for every $D \in \{2, \dots, \infty\}$ and $\beta \ge 0$, so $\sup_{s\in(0,1]} R_{D,\beta}^{\mathrm{exp}}(s) = \max\{R_{D,\beta}^{\mathrm{exp}}(0), R_{D,\beta}^{\mathrm{exp}}(1)\}$.
+
+At $D = \infty$, $R_\infty^{\mathrm{exp}}(0) = \frac{1}{8}\E[\rho] = \frac{1}{8}\sqrt{\frac{\pi}{2}}$, while at $\theta = 0$ ($z_i = z_j = e_1$), $R_\infty^{\mathrm{exp}}(1) = \frac{1}{2}\E[Z_+ e^{-2\beta Z_+}] = \frac{1}{2\sqrt{2\pi}}\int_0^\infty t\,e^{-t^2/2 - 2\beta t}\,dt$, which integrates by completing the square to \eqref{eq:gauss-exp-endpoints}. Defining the half-Gaussian moments $I(k) := \E[Z_+^{k+1/2}] = \frac{1}{\sqrt{2\pi}}\int_0^\infty t^{k+1/2} e^{-t^2/2}\,dt$ ($k \ge 0$), integration by parts yields the exact recurrence $I(k+2) = (k + \frac{3}{2}) I(k)$ with $I(1)/I(0) = \frac{\sqrt{\pi}}{2 c_\infty}$. Expanding $e^{-\beta t}$ in alternating power series certifies $c_1(\infty, \frac{1}{10}) > c_0(\infty, \frac{1}{10})$, $R_\infty^{\mathrm{exp}}(1) < R_\infty^{\mathrm{exp}}(0)$, and $c_\infty^{\mathrm{exp}}(\frac{1}{10}) > \frac{8785}{10000}$ in exact $\Q$ (cert.\ \texttt{C07}), while $60$-digit evaluation at $\beta^* \approx 0.09968073$ (where $c_1/c_0 \approx 0.139545/0.137730 \approx 1.0132 > 1$) yields \eqref{eq:c-inf-exp} (\texttt{test\_05}). Figure~\ref{fig:convexity} displays the strict convexity profiles and the constant ladder across $D$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_kernel_convexity.png}
+  \caption{\textbf{Unconditional strict convexity of kernel ratios and the telescoping constant ladder.}
+  (a) Normalized ratio $R(s)/R(0)$ on $s = \sin\frac{\pi-\theta}{2} \in [0, 1]$ for pure half-power ($\alpha = 0$), $S^2$ polynomial kernels ($\alpha = 1/6$ and $\alpha^* \approx 0.1721$), and the Gaussian exponential kernel ($\beta^* \approx 0.0997$), confirming strict convexity and endpoint attainment (Theorem~\ref{thm:convex-kernels}).
+  (b) Universal constants $c_D$ ($\alpha = 0$) and $c_D^*$ ($f_{\alpha^*}$) across $D = 2, \dots, 15$ (where $\alpha^*(D) \in (0, 1)$ and $c_D^*$ tracks the Gaussian exponential limit $c_\infty^{\mathrm{exp}}(\beta^*) \approx 0.8791$; for $D \gtrsim 100$ where $\beta^*\sqrt{D} > 1$, the bounded-$\alpha$ polynomial family transitions to $f_\beta$), highlighting the division algebras $\R/O(d)$, $\C/U(d)$, and $\Hquat/Sp(d)$.}
+  \label{fig:convexity}
+\end{figure}
+
+\section{Cycle Powers \texorpdfstring{$C_n^{r-1}$}{Cn\textasciicircum(r-1)} and the \texorpdfstring{$\Theta(r^{-3/2})$}{Theta(r\textasciicircum(-3/2))} Lower-Bound Law}
+\label{sec:circular}
+
+In \cite{Eriksson2026SignedBN}, odd-cycle complements $\overline{C_{2r+1}} \cong C_{2r+1}^{r-1}$ gave the regular-polygon lower bound $\Phi_2(\overline{C_{2r+1}}) \ge \frac{2r-3+2\cos(\pi/(2r+1))}{2r+1} = 1 - \frac{1}{r} + \frac{1}{2r^2} + O(r^{-3})$. Widening the antipodal non-edge window on the cycle yields the classical $(r-1)$-th cycle power $C_n^{r-1} := \mathrm{Cay}(\Z_n, \{\pm 1, \dots, \pm(r-1)\})$, whose regular $n$-gon Bloch configuration improves the excess over $1 - 1/r$ by a full factor of $\Theta(r^{1/2})$.
+
+\begin{theorem}[Cycle-Power Dirichlet Bound, $r \ge 8$ Dominance, and $\Theta(r^{-3/2})$ Asymptotics]
+\label{thm:circular}
+For integers $r \ge 2$ and $n \ge 2r$, let $C_n^{r-1} := \mathrm{Cay}(\Z_n, \{\pm 1, \dots, \pm(r - 1)\})$ be the $(r - 1)$-th power of the $n$-cycle (so $i \not\sim j$ iff $(j - i) \bmod n \in \{r, r+1, \dots, n - r\}$).
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=1.8em]
+  \item \textbf{Clique number.} $\omega(C_n^{r-1}) = r$ for every $r \ge 2$ and every $n \ge 2r$ (classical; proved in $4$ lines below for self-containment).
+  \item \textbf{Exact Dirichlet trigonometric lower bound.} For every $r \ge 2$ and $s \ge 1$, setting $n := 2r + 2s - 1$,
+  \begin{equation}
+  \label{eq:dirichlet-lb}
+    \beta_2^{\R}\bigl(C_{2r+2s-1}^{r-1}\bigr) \;\ge\; L_s(r) \;:=\; 1 - \frac{2(s + 1)}{2r + 2s - 1} + \frac{\sin\!\left(\frac{2\pi s}{2r + 2s - 1}\right)}{(2r + 2s - 1)\sin\!\left(\frac{\pi}{2r + 2s - 1}\right)}.
+  \end{equation}
+  At $s = 1$, $L_1(r) = \frac{2r-3+2\cos(\pi/(2r+1))}{2r+1}$ coincides with the regular $(2r+1)$-gon lower bound on $\overline{C_{2r+1}}$ from \cite{Eriksson2026SignedBN}; at $s = 2$, $L_2(r) > L_1(r)$ strictly for \emph{every} integer $r \ge 8$.
+  \item \textbf{Asymptotic $\Theta(r^{-3/2})$ excess and two-sided $\Theta(1/r)$ corridor.} Choosing $s := \max\!\bigl(1,\, \bigl\lfloor \frac{\sqrt{2r}}{\pi} \bigr\rfloor\bigr)$ yields, for every $\F \in \{\R, \C, \Hquat\}$ and every $d \ge 1$,
+  \begin{equation}
+  \label{eq:two-sided-corridor}
+    1 - \frac{1}{r} + \frac{2\sqrt{2}}{3\pi\,r^{3/2}} - O(r^{-2}) \;\le\; \beta_2^{M_d(\F)}(r) \;\le\; 1 - \frac{c_{d_{\F}+1}^{\mathrm{cert}}}{r},
+  \end{equation}
+  where $c_2^{\mathrm{cert}} := \frac{9294}{10000}$ ($\R, O(d)$), $c_3^{\mathrm{cert}} := \frac{432}{475}$ ($\C, U(d)$), and $c_5^{\mathrm{cert}} := \frac{26035328}{29058225}$ ($\Hquat, Sp(d)$) are the exact-$\Q$ certified constants from Theorem~\ref{thm:convex-kernels}(a).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} The contiguous block $\{0, 1, \dots, r - 1\} \subset \Z_n$ has all pairwise differences in $\{1, \dots, r - 1\}$, so $\omega(C_n^{r-1}) \ge r$. Conversely, let $K \subseteq \Z_n$ be any clique; by vertex-transitivity assume $0 \in K$. Then every $x \in K \setminus \{0\}$ lies in $\{1, \dots, r - 1\} \cup \{n - r + 1, \dots, n - 1\}$. Since $n \ge 2r$, these two halves are disjoint (\texttt{circular\_pairing\_halves\_disjoint}) and partition into the $r - 1$ disjoint pairs $\{j, n - r + j\}$ ($j = 1, \dots, r - 1$). Every pair has difference $(n - r + j) - j = n - r \in \{r, \dots, n - r\}$ (\texttt{circular\_pairing\_diff}, \texttt{circular\_pairing\_forbidden}; cert.\ \texttt{C09}), which is a non-edge of $C_n^{r-1}$. Thus $|K \cap \{j, n - r + j\}| \le 1$ for each $j$, giving $|K| \le 1 + (r - 1) = r$.
+
+\textbf{(b)} On $C_n^{r-1}$ with $n = 2r + 2s - 1$, take uniform weights $x_j = 1/n$ and regular $n$-gon Bloch vectors $z_j = (\cos\frac{2\pi j}{n}, \sin\frac{2\pi j}{n}) \in S^1$, so $\mu = 0$. From vertex $0$, the diagonal contributes $2$, while the $2s$ non-neighbors $j \in \{r, \dots, r + 2s - 1\}$ sit at angles $\pi \pm \frac{(2\ell - 1)\pi}{n}$ ($\ell = 1, \dots, s$), contributing $2\sum_{\ell=1}^s (1 - \cos\frac{(2\ell - 1)\pi}{n})$. Using the telescoping identity $2\sin\frac{\pi}{n}\sum_{\ell=1}^s \cos\frac{(2\ell - 1)\pi}{n} = \sum_{\ell=1}^s (\sin\frac{2\ell\pi}{n} - \sin\frac{(2\ell-2)\pi}{n}) = \sin\frac{2\pi s}{n}$ yields
+\[
+  1 - \Phi_2\bigl(C_n^{r-1}\bigr) \;\le\; 1 - L_s(r) \;=\; \frac{1}{n}\left(2 + 2s - \frac{\sin(2\pi s/n)}{\sin(\pi/n)}\right),
+\]
+which rearranges to \eqref{eq:dirichlet-lb}. At $s = 1$, $\frac{\sin(2\pi/n)}{\sin(\pi/n)} = 2\cos\frac{\pi}{n}$ gives $L_1(r) = \frac{2r-3+2\cos(\pi/(2r+1))}{2r+1}$ (\texttt{dirichlet\_s1\_}\allowbreak\texttt{recovers\_}\allowbreak\texttt{odd\_}\allowbreak\texttt{antihole}).
+
+To prove $L_2(r) > L_1(r)$ for all $r \ge 8$, set $n_1 := 2r + 1$ and $n_2 := 2r + 3$, and apply the alternating Taylor bounds $\frac{x^2}{2} - \frac{x^4}{24} \le 1 - \cos x \le \frac{x^2}{2} - \frac{x^4}{24} + \frac{x^6}{720}$:
+\begin{align*}
+  1 - L_1(r) &\;\ge\; \frac{2}{n_1} + \frac{\pi^2}{n_1^3} - \frac{\pi^4}{12 n_1^5}, \\
+  1 - L_2(r) &\;\le\; \frac{2}{n_2} + \frac{10\pi^2}{n_2^3} - \frac{82\pi^4}{12 n_2^5} + \frac{730\pi^6}{360 n_2^7}
+\end{align*}
+(using $1^2 + 3^2 = 10$, $1^4 + 3^4 = 82$, $1^6 + 3^6 = 730$). Multiplying the difference by $360 n_1^5 n_2^7 > 0$ and substituting $n_1 = 2t + 17$, $n_2 = 2t + 19$ ($t := r - 8 \ge 0$) together with $\frac{314159}{100000} < \pi < \frac{314160}{100000}$ (or tighter Machin brackets in \texttt{C10}) produces the degree-$10$ shifted polynomial in Appendix~\ref{app:certs} (Table~\ref{tab:c10-poly}), whose every coefficient $k = 0, \dots, 10$ is strictly positive ($t = 0$ base case also verified in Lean \texttt{circular\_r8\_crossover\_check}). Hence $L_2(r) > L_1(r)$ for every $r \ge 8$.
+
+\textbf{(c)} For $s = \Theta(r^{1/2})$ and $n = 2r + 2s - 1$, expanding $\frac{\sin(2s\theta)}{\sin\theta} = 2s - \frac{4s^3 - s}{3}\theta^2 + O(s^5\theta^4)$ ($\theta = \frac{\pi}{n}$) gives
+\[
+  1 - L_s(r) \;=\; \frac{2}{2r + 2s - 1} + \frac{4\pi^2 s^3}{3(2r + 2s - 1)^3} + O\!\left(\frac{s}{r^3} + \frac{s^5}{r^5}\right)
+  \;=\; \frac{1}{r} - \frac{s}{r^2} + \frac{\pi^2 s^3}{6 r^3} + O(r^{-2}).
+\]
+Minimizing $-\frac{s}{r^2} + \frac{\pi^2 s^3}{6 r^3}$ at $s^* = \frac{\sqrt{2r}}{\pi}$ and taking $s = \max(1, \lfloor \frac{\sqrt{2r}}{\pi} \rfloor)$ yields $1 - L_s(r) = \frac{1}{r} - \frac{2\sqrt{2}}{3\pi} r^{-3/2} + O(r^{-2})$. Using the monotone embedding $S^1 \subset S^{D-1}$ (which gives $L_s(r) \le \Phi_2(r) \le \Phi_D(r) = \beta_2^{M_d(\F)}(r)$ for every $D \ge 2$ and every $\F \in \{\R, \C, \Hquat\}$, $d \ge 1$) together with Theorems~\ref{thm:gauge-collapse} and~\ref{thm:convex-kernels}(a) establishes \eqref{eq:two-sided-corridor} (with endpoint-balanced $60$-digit constants $c_2^* \approx 0.92952$, $c_3^* \approx 0.91016$, $c_5^* \approx 0.89668$ tightening the upper ceiling slightly further). Figure~\ref{fig:k1c5-circ} illustrates both the single-graph separation on $K_1 \vee C_5$ and the rescaled $r^{3/2}$ excess convergence to $\frac{2\sqrt{2}}{3\pi} \approx 0.3001$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_gauge_collapse_k1c5.png}
+  \caption{\textbf{Single-graph non-abelian separation on $K_1 \vee C_5$ and cycle-power $\Theta(r^{-3/2})$ asymptotics.}
+  (a) Bloch functional on $K_1 \vee C_5$ versus apex weight $x_0$: the non-abelian Bloch-ball optimum ($r_0 = 0$, $d \ge 2$) attains $\frac{85+5\sqrt{5}}{142} \approx 0.67733$, strictly exceeding our certified universal scalar cone ceiling $\Phi_\infty(K_1 \vee H) < \frac{27}{40} = 0.675$ (Theorem~\ref{thm:gauge-collapse}(c)).
+  (b) Rescaled excess $r^{3/2}(L_s(r) - (1 - 1/r))$ across $r \in [3, 120]$, showing the $r = 8$ crossover of $s = 2$ over $s = 1$ ($\overline{C_{2r+1}}$) and convergence of the pointwise optimum $\arg\max_{s \ge 1} L_s(r) \sim \pi^{-1}\sqrt{2r}$ to $\frac{2\sqrt{2}}{3\pi} \approx 0.3001$ (Theorem~\ref{thm:circular}).}
+  \label{fig:k1c5-circ}
+\end{figure}
+
+\section{Verification Architecture, Claim Provenance, and Open Problems}
+\label{sec:verification}
+
+To keep analytic proofs strictly separated from machine-checked steps, Table~\ref{tab:provenance} records the verification layer supporting every claim. All scripts, Lean~4 proofs, certificates, and tests are archived in the public MIT repository (\url{https://github.com/lluiseriksson/all-r-bollobas-nikiforov-mehler}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Constructive zero-import Lean~4.36.0 kernel} (\texttt{lean/AllR}\allowbreak\texttt{Bollobas}\allowbreak\texttt{Nikiforov}\allowbreak\texttt{Mehler.lean}, \allowbreak\texttt{lean/Audit}\allowbreak\texttt{Axioms.lean}). $52$ \texttt{Init}-only theorems ($24$ axiom-free and $28$ depending solely on \texttt{[propext, Quot.sound]}) compiling under \texttt{-Dwarning}\allowbreak\texttt{AsError=true} with zero warnings, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.of}\allowbreak\texttt{ReduceBool}, and zero \texttt{Lean.trust}\allowbreak\texttt{Compiler}.
+  \item \textbf{AST-pure zero-float exact-$\Q$ verifier} (\texttt{scripts/verify\_zero\_float.py}). Uses exclusively Python standard-library \texttt{int} and \texttt{fractions.Fraction} arithmetic; self-audits its own AST (\texttt{C12}) to confirm $0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} nodes, $0$ \texttt{ast.Pow} nodes, and $0$ float-library imports. Produces $12$ SHA-256-sealed JSON certificates (\texttt{C01}--\texttt{C12}) and \texttt{MANIFEST.json} (SHA-256 \texttt{0d4b30db334b...}).
+  \item \textbf{Independent \texttt{mpmath} and adversarial test suite} (\texttt{tests/test\_adversarial.py}). $9/9$ passing \texttt{pytest} suites checking SHA-256 integrity, tampered-certificate rejection, $60$-digit \texttt{mpmath} confirmation of Gauss's AGM identity, $T_2(s) = \frac{\pi}{2}s$, strict convexity, exact $12 \times 12$ $O(2)$-gauge eigenvalues on $K_1 \vee C_5$, $200+$ random non-abelian $O(d)$/$U(d)$ $K_{r+1}$-free matrix stress tests, and direct cycle-power spectra.
+  \item \textbf{Scope and dependence disclosure.} The proofs of Theorems~\ref{thm:gauge-collapse}(a)--(b), \ref{thm:half-power}, \ref{thm:convex-kernels}, and \ref{thm:circular}(a) and~(c) are analytic and self-contained (with exact rational ceilings certified in \texttt{C03}--\texttt{C08} and optimal irrational parameters $\alpha^*(D), \beta^*$ evaluated to $50$ digits in \texttt{mpmath}). Theorem~\ref{thm:gauge-collapse}(c) uses the exact-$\Q$ $4$-box bivariate Bernstein certificate on $64\,Q(\Phi, u)$ printed in Appendix~\ref{app:certs} (\texttt{C02}), and Theorem~\ref{thm:circular}(b) uses the exact-$\Q$ degree-$10$ shifted polynomial printed in Appendix~\ref{app:certs} (\texttt{C10}).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Claim provenance across analytic proof, zero-import Lean~4.36.0 kernel, and AST-pure exact-$\Q$ certificates.}
+\label{tab:provenance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Analytic Proof & Lean 4.36.0 Theorems & Exact-$\Q$ Certs \\
+\midrule
+Theorem~\ref{thm:gauge-collapse}(a)--(b) (Gauge collapse) & Sec.~\ref{sec:gauge-collapse} (self-contained) & 8 theorems (Secs.~1--2) & \texttt{C01} \\
+Theorem~\ref{thm:gauge-collapse}(c) ($K_1 \vee C_5$ separation) & Sec.~\ref{sec:gauge-collapse} + App.~\ref{app:certs} (\texttt{C02}) & 7 theorems (Sec.~3) & \texttt{C02}, \texttt{C11} \\
+Theorem~\ref{thm:half-power} (All-$r$ half-power law) & Sec.~\ref{sec:half-power} (self-contained) & 10 theorems (Sec.~4) & \texttt{C03}, \texttt{C04} \\
+Theorem~\ref{thm:convex-kernels} ($f_\alpha$ \& $f_\beta$ convexity) & Sec.~\ref{sec:convex-kernels} (self-contained) & 17 theorems (Sec.~5) & \texttt{C05}--\texttt{C08} \\
+Theorem~\ref{thm:circular} ($C_{2r+2s-1}^{r-1}$ \& $r^{-3/2}$) & Sec.~\ref{sec:circular} + App.~\ref{app:certs} (\texttt{C10}) & 10 theorems (Sec.~6) & \texttt{C09}, \texttt{C10} \\
+AST purity \& SHA-256 manifest & Sec.~\ref{sec:verification} & \texttt{AuditAxioms.lean} & \texttt{C12}, \texttt{MANIFEST} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+We close with three open problems highlighted by our results:
+\begin{openproblem}[Exact Asymptotic Constant $\lim_{r \to \infty} r(1 - \Phi_D(r))$]
+\label{op:asymp-const}
+Theorem~\ref{thm:circular} together with $\Phi_2(r) \le \Phi_D(r)$ ($D \ge 2$) gives $\limsup_{r\to\infty} r(1 - \Phi_D(r)) \le 1$, while Theorem~\ref{thm:convex-kernels} proves $\liminf_{r\to\infty} r(1 - \Phi_D(r)) \ge c_D^{\mathrm{cert}}$ with exact-$\Q$-certified lower bounds $0.9294$ ($D = 2$), $\frac{432}{475} \approx 0.90947$ ($D = 3$), $\frac{26035328}{29058225} \approx 0.89597$ ($D = 5$), and $0.8785$ ($D = \infty$) (and $60$-digit endpoint-balanced optima $0.92952, 0.91016, 0.89668, 0.87914$). Does $\lim_{r\to\infty} r(1 - \Phi_D(r)) = 1$ hold for every finite $D$ (and $D = \infty$), or does some high-dimensional spherical construction achieve $\liminf_{r\to\infty} r(1 - \Phi_\infty(r)) < 1$?
+\end{openproblem}
+
+\begin{openproblem}[Optimal Variational Kernel in the Motzkin--Straus Method]
+\label{op:optimal-kernel}
+Among all measurable $f : [0, 1] \to \R_{\ge 0}$ (or $f : [0, \infty) \to \R_{\ge 0}$ in the Gaussian case), what is the exact supremum of $\min(c_0(f), \frac{c_0(f)+c_1(f)}{2}) / \sup_{\theta \in [0,\pi)} \frac{K_f(\theta)}{1 + \cos\theta}$? Numerical tests with truncated kernels $f_\tau(t) = \min(\sqrt{t}, \tau)$ reach $c_2 \approx 0.9347$ on $S^1$ and $c_3 \approx 0.9171$ on $S^2$; can a variational Euler--Lagrange analysis identify the extremal kernel $f^*$ and determine whether $c_2^* < 1$ is an inherent barrier of the Motzkin--Straus averaging method?
+\end{openproblem}
+
+\begin{openproblem}[Exact Cone Rigidity $\Phi_\infty(K_1 \vee H) = \frac{2}{3}$ and Higher-Rank Gauge Collapse]
+\label{op:cone-and-rank}
+Theorem~\ref{thm:gauge-collapse}(c) proves $\Phi_\infty(K_1 \vee H) < \frac{27}{40} = 0.675$ for every triangle-free graph $H$, whereas numerical optimization on $K_1 \vee C_5$ attains $\frac{2}{3}$ (on a $K_3$ clique). Does $\Phi_\infty(K_1 \vee H) = \frac{2}{3}$ hold for every triangle-free graph $H$ with at least one edge? Furthermore, at spectral rank $k \ge 3$, does $\beta_k^{M_d(\F)}(r)$ stabilize at $d = k$ (via $k \times k$ PSD block-Gram factorization) and collapse globally to $\beta_k^{\F}(r)$ via $k$-twin blow-ups $G^{(k)}$?
+\end{openproblem}
+
+\appendix
+\section{Explicit Certificates for Theorems~\ref{thm:gauge-collapse}(c), \ref{thm:convex-kernels}, and~\ref{thm:circular}(b)}
+\label{app:certs}
+
+For complete standalone verifiability directly from the manuscript, we print the explicit polynomials certified in \texttt{C02} and \texttt{C10} together with the elementary rational brackets certifying \texttt{C06} and \texttt{C07}.
+
+\subsection{Bivariate Discriminant Factor \texorpdfstring{$Q(\Phi, u)$}{Q(Phi, u)} and Four-Box Bernstein Certificate (C02)}
+
+In the proof of Theorem~\ref{thm:gauge-collapse}(c) at $s_0 = \frac{3}{2}$, exact polynomial division of $M(\Phi, u) = 4 A_e C_e - B_e^2$ by $S = 1 - (1 - \Phi)u$ yields $M(\Phi, u) = S \cdot Q(\Phi, u)$ with zero remainder, where $64\,Q(\Phi, u) \in \Z[\Phi, u]$ is the explicit degree-$(3, 3)$ integer polynomial
+\begin{align}
+\label{eq:Q64-explicit}
+  64\,Q(\Phi, u) &\;=\; \bigl(18143\Phi^3 - 26781\Phi^2 + 8349\Phi + 289\bigr) u^3 \nonumber\\
+  &\qquad +\; \bigl(880\Phi^3 + 16077\Phi^2 - 7146\Phi - 595\bigr) u^2 \nonumber\\
+  &\qquad +\; \bigl(-64\Phi^3 - 17632\Phi^2 + 8093\Phi + 387\bigr) u
+    \;+\; \bigl(6272\Phi^2 - 3024\Phi - 81\bigr).
+\end{align}
+Mapping each sub-box $[\Phi_{\mathrm{lo}}, \Phi_{\mathrm{hi}}] \times [u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ affinely to $[0, 1]^2$ and expanding $Q$ in the degree-$(3, 3)$ bivariate Bernstein basis $\binom{3}{i}p^i(1-p)^{3-i}\binom{3}{j}v^j(1-v)^{3-j}$ gives $16$ strictly positive rational Bernstein coefficients on every box of the $4$-box partition of $[\frac{27}{40}, 1] \times [0, 1]$ listed in Table~\ref{tab:bernstein-boxes}, proving $Q(\Phi, u) > 0$ on $[\frac{27}{40}, 1] \times [0, 1]$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact $4$-box dyadic Bernstein partition of $[\frac{27}{40}, 1] \times [0, 1]$ certifying $Q(\Phi, u) > 0$ (\texttt{C02}).}
+\label{tab:bernstein-boxes}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Box & $\Phi$-interval & $u$-interval & Minimum Bernstein coefficient of $Q$ \\
+\midrule
+1 & $[\frac{27}{40},\, 1]$ & $[0,\, \frac{1}{2}]$ & $\frac{46498661}{32768000} \approx +1.419027 > 0$ \\
+2 & $[\frac{27}{40},\, \frac{67}{80}]$ & $[\frac{1}{2},\, \frac{3}{4}]$ & $\frac{54003447}{262144000} \approx +0.206007 > 0$ \\
+3 & $[\frac{27}{40},\, \frac{67}{80}]$ & $[\frac{3}{4},\, 1]$ & $\frac{3680101}{65536000} \approx +0.056154 > 0$ \\
+4 & $[\frac{67}{80},\, 1]$ & $[\frac{1}{2},\, 1]$ & $\frac{1556710271}{393216000} \approx +3.958919 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Degree-10 Shifted Dominance Polynomial for \texorpdfstring{$r \ge 8$}{r >= 8} (C10)}
+
+In the proof of Theorem~\ref{thm:circular}(b), let $n_1 = 2t + 17$ and $n_2 = 2t + 19$ ($t = r - 8 \ge 0$), and take the elementary rational bracket $\pi_{\mathrm{lo}} := \frac{314159}{100000} < \pi < \frac{314160}{100000} =: \pi_{\mathrm{hi}}$. Then
+\[
+  P_{10}(t) \;:=\; 1440 n_1^4 n_2^6 + 360\pi_{\mathrm{lo}}^2 n_1^2 n_2^7 - 30\pi_{\mathrm{hi}}^4 n_2^7 - 3600\pi_{\mathrm{hi}}^2 n_1^5 n_2^4 + 2460\pi_{\mathrm{lo}}^4 n_1^5 n_2^2 - 730\pi_{\mathrm{hi}}^6 n_1^5
+\]
+satisfies $360 n_1^5 n_2^7 (L_2(r) - L_1(r)) \ge P_{10}(t)$. Table~\ref{tab:c10-poly} lists all $11$ coefficients of $P_{10}(t) = \sum_{k=0}^{10} a_k t^k$; every $a_k$ is strictly positive (verified in exact $\Q$ in \texttt{C10} with tighter Machin brackets as well), proving $L_2(r) > L_1(r)$ for every integer $r \ge 8$.
+
+\begin{table}[ht]
+\centering
+\caption{Strictly positive coefficients $a_k$ of $P_{10}(t) = \sum_{k=0}^{10} a_k t^k$ ($t = r - 8 \ge 0$) certifying $L_2(r) > L_1(r)$ for all $r \ge 8$ (\texttt{C10}).}
+\label{tab:c10-poly}
+\begin{tabular}{@{}rrcrrc@{}}
+\toprule
+$k$ & $a_k$ (rounded lower bound) & Sign & $k$ & $a_k$ (rounded lower bound) & Sign \\
+\midrule
+$0$ & $+1.2078 \times 10^{14}$ & $> 0$ & $6$ & $+1.1509 \times 10^{12}$ & $> 0$ \\
+$1$ & $+5.8860 \times 10^{14}$ & $> 0$ & $7$ & $+8.6505 \times 10^{10}$ & $> 0$ \\
+$2$ & $+5.3483 \times 10^{14}$ & $> 0$ & $8$ & $+4.1805 \times 10^{9}$ & $> 0$ \\
+$3$ & $+2.3352 \times 10^{14}$ & $> 0$ & $9$ & $+1.1781 \times 10^{8}$ & $> 0$ \\
+$4$ & $+6.0702 \times 10^{13}$ & $> 0$ & $10$ & $+1{,}474{,}560$ (exact) & $> 0$ \\
+$5$ & $+1.0220 \times 10^{13}$ & $> 0$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Standalone Rational Brackets for \texorpdfstring{$c_2(\frac{29}{200}) > 0.9294$}{c2(29/200) > 0.9294} (C06) and \texorpdfstring{$c_\infty^{\mathrm{exp}}(\frac{1}{10}) > 0.8785$}{c\_inf\textasciicircum exp(1/10) > 0.8785} (C07)}
+
+Starting from $3$ AGM iterations of $(a_0, b_0) = (1, \frac{1}{\sqrt{2}})$ and the elementary rational brackets $0.847213 < c_\infty = \AGM(\frac{1}{\sqrt{2}}, 1) < 0.847214$, $3.14159 < \pi < 3.14160$, $1.77245 < \sqrt{\pi} < 1.77246$, and $1.25331 < \sqrt{\pi/2} < 1.25332$ (tightened via $5$ AGM steps in \texttt{C04}--\texttt{C07}):
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Certificate \texttt{C06} ($D = 2$, $\alpha = \frac{29}{200}$):} From $c_2 = \frac{4}{\pi} c_\infty^2$, the brackets give $0.913890 < c_2 < 0.913896$. Substituting into $1 - \frac{\pi}{2}\alpha + \frac{2}{3}\alpha^2 \in (0.786250, 0.786252)$ confirms $R_{2,29/200}(1) > R_{2,29/200}(0)$ (since $\frac{\pi}{4} < 0.785400$). Next, $t_{a_0} := 1 - \frac{2\alpha}{3 c_2} \in (0.894225, 0.894226)$ and $t_{a_1} := \frac{2}{3 c_2} - \frac{3}{5}\alpha > 0.64247$, giving $2 t_{a_1}^2 > 0.8255 > 0.800 > t_{a_0}^2$ (hence $c_1 > c_0$) and
+  \[
+    c_2\!\left(\frac{29}{200}\right) \;=\; \frac{c_2\,t_{a_0}^2}{1 - \frac{\pi}{2}\alpha + \frac{2}{3}\alpha^2} \;>\; \frac{0.913890 \times 0.894225^2}{0.786252} \;>\; 0.92944 \;>\; 0.9294.
+  \]
+  \item \textbf{Certificate \texttt{C07} ($D = \infty$, $\beta = \frac{1}{10}$):} Write $J_k := I(k)/I(0)$ ($J_0 = 1$, $J_1 = r_{10} := \frac{\sqrt{\pi}}{2 c_\infty} \in (1.04604, 1.04606)$, $J_{k+2} = (k + \frac{3}{2}) J_k$) and $M_k := \int_0^\infty t^{k+1} e^{-t^2/2}\,dt$ ($M_0 = 1$, $M_1 = \sqrt{\pi/2}$, $M_{k+2} = (k+2)M_k$). By Cauchy--Schwarz, $J_{k+1}/J_k \le \sqrt{J_{k+2}/J_k} = \sqrt{k + \frac{3}{2}}$ and $M_{k+1}/M_k \le \sqrt{k + 2}$, so the alternating series $A_0(\beta) = \sum_{k=0}^\infty \frac{(-\beta)^k}{k!} J_k$, $A_1(\beta) = \sum_{k=0}^\infty \frac{(-\beta)^k}{k!} J_{k+1}$, and $\int_0^\infty t e^{-t^2/2 - 2\beta t}\,dt = \sum_{k=0}^\infty \frac{(-2\beta)^k}{k!} M_k$ have strictly decreasing term magnitudes for all $k \ge 0$ at $\beta = \frac{1}{10}$. Truncating at $k = 5$ ($A_0$), $k = 3$ ($A_1$), and $k = 4$ ($R_\infty^{\mathrm{exp}}(1)$) immediately certifies:
+  \begin{align*}
+    \int_0^\infty t\,e^{-t^2/2 - t/5}\,dt &\;<\; 1 - \frac{1.25331}{5} + \frac{2}{50} - \frac{3(1.25331)}{750} + \frac{8}{15000} \;<\; 0.78486 \;<\; \frac{\pi}{4}, \\
+    A_0\!\left(\frac{1}{10}\right) &\;\in\; (0.90247,\, 0.90249), \qquad A_1\!\left(\frac{1}{10}\right) \;>\; 0.90824 \;>\; A_0\!\left(\frac{1}{10}\right),
+  \end{align*}
+  proving $R_\infty^{\mathrm{exp}}(1) < R_\infty^{\mathrm{exp}}(0)$, $c_1(\infty, \frac{1}{10}) > c_0(\infty, \frac{1}{10})$, and
+  \[
+    c_\infty^{\mathrm{exp}}\!\left(\frac{1}{10}\right) \;=\; \frac{4}{\pi}\,c_\infty\,A_0\!\left(\frac{1}{10}\right)^2 \;>\; \frac{4 \times 0.847213 \times 0.90247^2}{3.14160} \;>\; 0.87855 \;>\; 0.8785.
+  \]
+\end{enumerate}
+
+\section*{Disclosure of AI Assistance and Provenance}
+This research was conducted by Lluis Eriksson under the AIRR Founder Protocol (\texttt{AIRR-FOUNDER-1.0}) with computational, formalization, and drafting assistance from Google Antigravity AI agents. All Lean~4.36.0 proofs (\texttt{AllRBollobas}\allowbreak\texttt{NikiforovMehler.lean}), AST-pure exact-$\Q$ certificates \texttt{C01}--\texttt{C12}, and adversarial tests were independently machine-verified on dedicated compute hardware; the author takes full responsibility for all mathematical claims.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

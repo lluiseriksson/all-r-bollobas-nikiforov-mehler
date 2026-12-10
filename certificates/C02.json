@@ -1,0 +1,58 @@
+{
+  "ball_exceeds_06773": {
+    "lhs_sq": 12500000000,
+    "rhs_sq": 12491638756
+  },
+  "bernstein_box_count": 4,
+  "bernstein_boxes": [
+    {
+      "Phi": [
+        "27/40",
+        "1"
+      ],
+      "min_bernstein": "46498661/32768000",
+      "u": [
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "Phi": [
+        "27/40",
+        "67/80"
+      ],
+      "min_bernstein": "54003447/262144000",
+      "u": [
+        "1/2",
+        "3/4"
+      ]
+    },
+    {
+      "Phi": [
+        "27/40",
+        "67/80"
+      ],
+      "min_bernstein": "3680101/65536000",
+      "u": [
+        "3/4",
+        "1"
+      ]
+    },
+    {
+      "Phi": [
+        "67/80",
+        "1"
+      ],
+      "min_bernstein": "1556710271/393216000",
+      "u": [
+        "1/2",
+        "1"
+      ]
+    }
+  ],
+  "cone_ceiling": "27/40",
+  "id": "C02",
+  "s0": "3/2",
+  "title": "Strict Single-Graph Non-Abelian Separation on K_1 v C_5 and Universal Cone Ceiling < 27/40",
+  "verified": true
+}

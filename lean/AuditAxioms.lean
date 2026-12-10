@@ -1,0 +1,56 @@
+import AllRBollobasNikiforovMehler
+
+open AllRBollobasNikiforovMehler
+
+#print axioms real_bloch_ball_gram_identity
+#print axioms complex_bloch_ball_gram_identity
+#print axioms quaternionic_bloch_ball_gram_identity
+#print axioms bloch_ball_norm_defect
+#print axioms bloch_ball_unit_radius
+#print axioms twin_split_mass_conservation
+#print axioms twin_split_barycenter_conservation
+#print axioms twin_split_edge_energy_identity
+#print axioms k1_c5_ball_exceeds_06773
+#print axioms cone_ceiling_strictly_below_ball_witness
+#print axioms cone_kkt_fi_sq_cancellation
+#print axioms cone_kkt_fi_linear_cancellation
+#print axioms cone_nh_minus_s2_at_u1
+#print axioms cone_u1_infeasible_above_two_thirds
+#print axioms k1_c5_ball_rationalization
+#print axioms telescoping_step_identity
+#print axioms c1_over_c0_step_increase
+#print axioms c1_over_c0_strictly_increasing
+#print axioms odd_ladder_c3
+#print axioms odd_ladder_c5
+#print axioms odd_ladder_c7
+#print axioms c1_gt_c0_D3
+#print axioms c1_gt_c0_D5
+#print axioms c_inf_tail_comparison
+#print axioms spherical_harmonic_barycenter_floor
+#print axioms poly_D3_alpha_1_6_c0
+#print axioms poly_D3_alpha_1_6_c1_gt_c0
+#print axioms poly_D3_alpha_1_6_R1
+#print axioms poly_D3_alpha_1_6_R1_gt_R0
+#print axioms poly_D3_alpha_1_6_c3
+#print axioms poly_D3_r3_breaks_070
+#print axioms poly_D5_alpha_1_5_R1
+#print axioms poly_D5_alpha_1_5_R1_gt_R0
+#print axioms poly_D5_alpha_1_5_c5
+#print axioms poly_D5_alpha_21_100_gt_08959
+#print axioms beats_cycle2_r3
+#print axioms beats_cycle2_r4
+#print axioms beats_cycle2_r5
+#print axioms exponential_kernel_three_term_identity
+#print axioms exponential_q_concavity_numerator
+#print axioms exponential_kernel_convexity_nonneg
+#print axioms circular_pairing_diff
+#print axioms circular_pairing_forbidden
+#print axioms circular_pairing_halves_disjoint
+#print axioms circular_r8_crossover_check
+#print axioms circular_asymptotic_constant_gt_030
+#print axioms asymptotic_sqrt_r_beats_half
+#print axioms dirichlet_s1_recovers_odd_antihole
+#print axioms real_r3_corridor_width
+#print axioms real_r4_corridor_width
+#print axioms optimal_alpha_D3_quadratic
+#print axioms corridor_ordering

@@ -1,0 +1,28 @@
+{
+  "id": "C08",
+  "table": {
+    "r=3": {
+      "D_2_poly_lt": "3451/5000",
+      "D_3_poly": "331/475",
+      "D_5_poly": "61139347/87174675",
+      "D_inf_exp_lt": "4243/6000",
+      "cycle2_lorentz": "7273/10000"
+    },
+    "r=4": {
+      "D_2_poly_lt": "15353/20000",
+      "D_3_poly": "367/475",
+      "D_5_poly": "22549393/29058225",
+      "D_inf_exp_lt": "6243/8000",
+      "cycle2_lorentz": "8361/10000"
+    },
+    "r=5": {
+      "D_2_poly_lt": "20353/25000",
+      "D_3_poly": "1943/2375",
+      "D_5_poly": "119255797/145291125",
+      "D_inf_exp_lt": "8243/10000",
+      "cycle2_lorentz": "9111/10000"
+    }
+  },
+  "title": "Exact Rational Dominance Over ARR-2026-5EH1FZPQ0S89GTTT Across r=3,4,5",
+  "verified": true
+}

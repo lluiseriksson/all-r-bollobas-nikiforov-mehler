@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "lhs": "67",
+      "nr1_sq": "29/81",
+      "nr2_sq": "61/169",
+      "rhs": "67"
+    },
+    {
+      "lhs": "184",
+      "nr1_sq": "1/2",
+      "nr2_sq": "101/289",
+      "rhs": "184"
+    },
+    {
+      "lhs": "21",
+      "nr1_sq": "1/3",
+      "nr2_sq": "1",
+      "rhs": "21"
+    }
+  ],
+  "id": "C01",
+  "title": "Exact 2x2 Quaternionic/Complex/Real Bloch-Ball Gram Identity and Twin-Splitting",
+  "twin_identity": "453/2500",
+  "verified": true
+}

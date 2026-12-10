@@ -1,0 +1,9 @@
+{
+  "Phi2_r3_upper_bound": "< 6902/10000",
+  "Phi2_r4_upper_bound": "< 7677/10000",
+  "alpha": "29/200",
+  "c2_poly_lower_bound": "> 9294/10000",
+  "id": "C06",
+  "title": "Exact-Q Polynomial Kernel Certification for D=2 (R/O(d)) at alpha=29/200",
+  "verified": true
+}
